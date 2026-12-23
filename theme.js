@@ -16,20 +16,18 @@
 	onScroll();
 	}
 
-	/* The bar leaves when you scroll down and comes back when you scroll up, in the colour of the section you are in. */
-	var bar = document.querySelector('[data-bar]'), last = scrollY;
+	/* The bar shows the name of the section you are in, once its heading has scrolled past. */
+	var bar = document.querySelector('[data-bar]'), where = document.querySelector('[data-where]');
 	function onScroll() {
-		var y = Math.max(0, scrollY), hero = document.querySelector('.hero');
-		var over = hero && y < hero.offsetHeight - 120;
-		if (Math.abs(y - last) > 6) { bar.toggleAttribute('data-away', y > last && y > 80); last = y; }
-		bar.toggleAttribute('data-clear', !!over);
-		var plate = '';
-		document.querySelectorAll('[data-plate]').forEach(function (el) {
-			var r = el.getBoundingClientRect();
-			if (r.top <= 40 && r.bottom > 40) { plate = el.dataset.plate; }
+		var hero = document.querySelector('.hero'), h = bar.offsetHeight, name = '';
+		bar.toggleAttribute('data-clear', !!hero && hero.querySelector('h1').getBoundingClientRect().top > h + 12);
+		var h1 = document.querySelector('main h1');
+		if (h1 && !hero && h1.getBoundingClientRect().bottom < h) { name = h1.innerText.replace(/\s+/g, ' '); }
+		document.querySelectorAll('[data-sec]').forEach(function (el) {
+			/* Empty while the next heading is coming in, so two names never compete. */
+			if (el.getBoundingClientRect().top < innerHeight * 0.4) { name = el.querySelector('h2').getBoundingClientRect().bottom < h ? el.dataset.sec : ''; }
 		});
-		bar.className = 'bar ' + plate;
-		root.style.setProperty('--bar', bar.hasAttribute('data-away') || over ? '0px' : bar.offsetHeight + 'px');
+		if (where.textContent !== name) { where.textContent = name; }
 	}
 	addEventListener('scroll', onScroll, { passive: true });
 	addEventListener('resize', onScroll);
@@ -49,7 +47,7 @@
 		function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
 		function wide(el) { return +el.style.getPropertyValue('--r') >= 1.15; }
 		var top = [], slots = [];
-		document.querySelectorAll('.row .photo').forEach(function (el) { (el.closest('[data-mix]') ? slots : top).push(el); });
+		document.querySelectorAll('.sec .photo').forEach(function (el) { (el.closest('[data-mix]') ? slots : top).push(el); });
 		var all = slots.map(function (el) { return el.cloneNode(true); }).concat(Array.prototype.slice.call(pool.content.cloneNode(true).children));
 		all = all.filter(function (el) { return el.dataset.id !== hero.dataset.id; });
 		for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
@@ -196,7 +194,7 @@
 
 	/* A tapped project photo grows into the top photo of the next page. */
 	document.addEventListener('click', function (e) {
-		var link = e.target.closest('.card > a, .part > a');
+		var link = e.target.closest('.item > a, .part > a');
 		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
 		var top = document.querySelector('.story-photo img, .spots-layer img');
 		if (top) { top.style.viewTransitionName = 'none'; }
@@ -205,7 +203,7 @@
 	});
 	addEventListener('pageshow', function (e) {
 		if (!e.persisted) { return; }
-		document.querySelectorAll('.card img, .part img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
+		document.querySelectorAll('.item img, .part img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
 	});
 
 	/* Viewer */
