@@ -27,7 +27,7 @@ html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
-h1, h2, h3, .go, .bar, .sheet, .sort, .spots-tabs, .spots-steps, .viewer-count, .note, .part-no, .part-date, .item-text p, .foot-end { font-family: var(--mono); font-weight: 500; letter-spacing: -.02em; }
+h1, h2, h3, .go, .bar, .sheet, .sort, .spots-tabs, .spots-steps, .viewer-count, .note, .part-no, .part-date, .item-text p, .bike-text p, .foot-end { font-family: var(--mono); font-weight: 500; letter-spacing: -.02em; }
 h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; overflow-wrap: break-word; }
 p { margin: 0; }
 .keep { white-space: nowrap; }
@@ -40,7 +40,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .skip:focus { left: 1rem; top: 1rem; background: var(--fg); color: var(--bg); padding: .75rem 1rem; }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.bar, .hero, .sec-head, .item-large > a, .items, .part a, .compare, .page-head, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
+.bar, .hero, .sec-head, .bike a, .part a, .compare, .page-head, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
 
 /* Bar */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--edge) 0; background: var(--bg); }
@@ -91,39 +91,44 @@ body:has(dialog[open]) { overflow: hidden; }
 .go:hover span { text-decoration: underline; text-underline-offset: .25em; }
 .sec-head .go { grid-column: 5 / span 4; justify-content: start; gap: .5rem; }
 
-/* Photos: an upright photo is one module, a wide photo is two. All modules are the same height. */
-.mod { container-type: inline-size; --n: 3; }
-.mod-4 { --n: 4; padding: 0 var(--edge); }
-.mod + .mod, .mod + div, .mod-full + .mod { margin-top: var(--g); }
-.mod-in { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: calc((100cqw - (var(--n) - 1) * var(--g)) / var(--n) * 1.3); grid-auto-flow: dense; gap: var(--g); }
-.mod-4 .mod-in { grid-auto-rows: calc((100cqw - 3 * var(--g)) / 4 * 1.3); }
+/* Photos: edge to edge with nothing between them. An upright photo is one module, a wide photo is two. All modules are the same height. */
+.mod { --n: 3; --g: 0px; }
+.sec .mod { margin-inline: calc(var(--edge) * -1); }
+.mod-in { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--g); }
 .photo { display: block; overflow: hidden; background: oklch(.38 var(--c) var(--h)); cursor: zoom-in; }
-.photo.wide { grid-column: span 2; }
+.photo.tall { aspect-ratio: 10 / 13; }
+.photo.wide { grid-column: span 2; aspect-ratio: 20 / 13; }
+.photo.full { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .mod-full .mod-in { display: block; }
 .mod-full .photo { aspect-ratio: 16 / 9; }
 
-/* Projects and bikes: a line, the name, the photo. */
-.items { row-gap: 5rem; }
-.item { grid-column: 1 / -1; border-top: 1px solid var(--fg); }
+/* Work: the latest project large, the rest as a list. */
+.item { border-top: 1px solid var(--fg); }
 .item > a { display: block; padding-top: .75rem; text-decoration: none; }
-.item-text { display: flex; justify-content: space-between; gap: 1rem; min-height: 5.5rem; padding-bottom: 1rem; }
-.item-text p { color: var(--soft); white-space: nowrap; }
-.item :is(h2, h3) { font-size: var(--t2); }
+.item-text { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; }
+.item-text p, .bike-text p { color: var(--soft); }
+.item :is(h2, h3) { font-size: var(--t3); }
 .who { font-size: 1rem; line-height: 1.5; }
-.item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.item a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-.item a:hover .who { text-decoration: none; }
-.item-text h2, .item-text h3 { align-self: end; }
-.item-text:has(.long) { flex-direction: column !important; justify-content: end !important; gap: 0 !important; }
-.item-text:has(.long) :is(h2, h3) { align-self: start; }
-.item-text .long { order: -1; }
-.item-large > a { display: grid; }
-.item-large .item-text { grid-column: 1 / span 4; flex-direction: column; justify-content: start; gap: .5rem; }
-.item-large .item-text > :is(h2, h3) { align-self: start; }
-.item-large img { grid-column: 5 / -1; }
-.item-a { grid-column: 5 / span 4; }
-.item-b { grid-column: 9 / span 4; }
+.item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+:is(.item, .bike) a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.item + .jobs { margin-top: 4rem; }
+.jobs .part-date { grid-column: 1; }
+.jobs :is(h2, h3) { grid-column: 2 / span 9; grid-row: 1; display: grid; grid-template-columns: subgrid; }
+.jobs .who { grid-column: 1 / span 3; }
+.jobs .what { grid-column: 4 / -1; grid-row: 1; }
+.jobs :is(h2, h3) { text-wrap: wrap; }
+.jobs img { aspect-ratio: 16 / 9; }
+
+/* Bikes: one row each, all the same. */
+.bikes { list-style: none; margin: 0; padding: 0; }
+.bike { border-top: 1px solid var(--line); }
+.bike:first-child { border-color: var(--fg); }
+.bike a { padding: .75rem 0; text-decoration: none; }
+.bike-text { grid-column: 1 / span 6; }
+.bike :is(h2, h3) { font-size: var(--t2); }
+.bike-text p { margin-top: .25rem; }
+.bike img { grid-column: 7 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
 /* Build parts */
 .parts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -162,7 +167,7 @@ main > .compare { margin: 0 var(--edge); padding-bottom: 0; }
 .intro { grid-column: 9 / -1; }
 .intro > * + * { margin-top: 1em; }
 .empty { padding-inline: var(--edge); }
-main > .items { margin-inline: var(--edge); }
+main > .on-grid { margin-inline: var(--edge); }
 main:not(:has(.hero)) { min-height: 70svh; }
 .sort { grid-column: 9 / -1; display: flex; gap: 2rem; }
 .sort button, .spots-tabs button { flex: none; min-height: 2.75rem; color: var(--soft); border-bottom: 1px solid transparent; }
@@ -272,20 +277,22 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.hero + script + .sec { margin-top: 3rem; }
 	.sec-head h2 { grid-column: 1 / span 3; font-size: 2rem; }
 	.sec-head .go { grid-column: 4; justify-self: end; gap: .25rem; margin-right: -.25rem; white-space: nowrap; }
-	.mod, .mod-4 { --n: 2; }
-	.mod-4 .mod-in { grid-auto-rows: calc((100cqw - var(--g)) / 2 * 1.3); }
-	.mod-full .photo { aspect-ratio: 20 / 13; }
-	.items { row-gap: 4rem; }
-	.item, .item-large .item-text, .item-large img { grid-column: 1 / -1; }
-	.item-text, .item-large .item-text { flex-direction: row; justify-content: space-between; min-height: 0; }
-	.item img { aspect-ratio: 1; }
-	.item-large img { aspect-ratio: 4 / 5; }
+	.mod { --n: 2; }
+	.mod-full .photo, .photo.full { aspect-ratio: 20 / 13; }
+	.photo.odd { grid-column: 1 / -1; aspect-ratio: 1; }
+	.item img { aspect-ratio: 3 / 2; }
+	.bike a { row-gap: .75rem; padding-bottom: 2rem; }
+	.bike-text, .bike img { grid-column: 1 / -1; }
+	.item + .jobs { margin-top: 2.5rem; }
 	.part-date { grid-column: 2 / span 2; grid-row: 2; }
 	.part-text { grid-column: 2 / span 2; grid-row: 1; padding-right: .5rem; }
 	.part img { grid-column: 4; grid-row: 1 / span 2; aspect-ratio: 1; }
 	.part a { grid-template-rows: auto 1fr; }
 	.part :is(h2, h3) { line-height: 1.35; }
 	.part-no { line-height: 1.35; }
+	.jobs :is(h2, h3) { display: block; grid-column: 1 / span 2; grid-row: 1; }
+	.jobs .part-date { grid-column: 1 / span 2; grid-row: 2; align-self: end; }
+	.jobs .part img { grid-column: 3 / -1; aspect-ratio: 16 / 9; }
 	.parts-full .part a { padding-bottom: 3.5rem; row-gap: 1rem; grid-template-rows: none; }
 	.parts-full .part-no { grid-row: 1; grid-column: 1; }
 	.parts-full .part-date { grid-row: 1; grid-column: 2 / -1; line-height: 2.2rem; }

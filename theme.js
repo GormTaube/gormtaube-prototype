@@ -22,7 +22,7 @@
 		var hero = document.querySelector('.hero'), h = bar.offsetHeight, name = '';
 		bar.toggleAttribute('data-clear', !!hero && hero.querySelector('h1').getBoundingClientRect().top > h + 12);
 		var h1 = document.querySelector('main h1');
-		if (h1 && !hero && h1.getBoundingClientRect().bottom < h) { name = h1.innerText.replace(/\s+/g, ' '); }
+		if (h1 && !hero && h1.getBoundingClientRect().bottom < h) { name = h1.textContent.trim().replace(/\s+/g, ' '); }
 		document.querySelectorAll('[data-sec]').forEach(function (el) {
 			/* Empty while the next heading is coming in, so two names never compete. */
 			if (el.getBoundingClientRect().top < innerHeight * 0.4) { name = el.querySelector('h2').getBoundingClientRect().bottom < h ? el.dataset.sec : ''; }
@@ -165,11 +165,35 @@
 	}
 
 	/* Photo wall: latest first, or in order of colour with the greys last. */
+	/* Fills every row on a computer: a wide photo with an upright one, three upright, or a wide one alone across the page.
+	   Row kinds are spread evenly, and photos stay as close to their order as that allows. */
+	function pack(wall, list) {
+		var W = list.filter(function (el) { return el.classList.contains('wide'); });
+		var T = list.filter(function (el) { return !el.classList.contains('wide'); });
+		var pairs = Math.min(W.length, T.length);
+		while (pairs > 0 && (T.length - pairs) % 3) { pairs--; }
+		var kinds = [{ n: pairs, w: 1, t: 1 }, { n: Math.floor((T.length - pairs) / 3), w: 0, t: 3 }, { n: W.length - pairs, w: 1, t: 0 }];
+		var total = kinds[0].n + kinds[1].n + kinds[2].n, flip = false;
+		kinds.forEach(function (k) { k.done = 0; });
+		for (var i = 0; i < total; i++) {
+			var k = kinds.filter(function (o) { return o.done < o.n; }).sort(function (a, b) { return (a.done + 0.5) / a.n - (b.done + 0.5) / b.n; })[0];
+			k.done++;
+			var row = W.splice(0, k.w).concat(T.splice(0, k.t));
+			row.forEach(function (el) { el.classList.toggle('full', k.w === 1 && k.t === 0); });
+			if (k.w && k.t) { if (flip) { row.reverse(); } flip = !flip; }
+			row.forEach(function (el) { wall.appendChild(el); });
+		}
+		T.concat(W).forEach(function (el) { wall.appendChild(el); });
+		var tall = wall.querySelectorAll('.tall');
+		tall.forEach(function (el, n) { el.classList.toggle('odd', n === tall.length - 1 && tall.length % 2 === 1); });
+	}
+
 	function sorting() {
 		var wall = document.querySelector('[data-wall]');
 		if (!wall || wall.dataset.ready) { return; }
 		wall.dataset.ready = '1';
 		var first = Array.prototype.slice.call(wall.children);
+		pack(wall, first);
 		function hue(el) {
 			var c = +el.style.getPropertyValue('--c'), h = +el.style.getPropertyValue('--h');
 			return (c < 0.0135 ? 1000 : 0) + (h + 345) % 360;
@@ -181,7 +205,7 @@
 				if (b.dataset.sort === 'colour') { list.sort(function (x, y) { return hue(x) - hue(y); }); }
 				var near = first.filter(function (el) { var r = el.getBoundingClientRect(); return r.bottom > -300 && r.top < innerHeight + 300; });
 				function change() {
-					list.forEach(function (el) { wall.appendChild(el); });
+					pack(wall, list);
 					document.querySelectorAll('[data-sort]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
 					gmPage();
 				}
@@ -194,7 +218,7 @@
 
 	/* A tapped project photo grows into the top photo of the next page. */
 	document.addEventListener('click', function (e) {
-		var link = e.target.closest('.item > a, .part > a');
+		var link = e.target.closest('.item > a, .part > a, .bike > a');
 		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
 		var top = document.querySelector('.story-photo img, .spots-layer img');
 		if (top) { top.style.viewTransitionName = 'none'; }
@@ -203,7 +227,7 @@
 	});
 	addEventListener('pageshow', function (e) {
 		if (!e.persisted) { return; }
-		document.querySelectorAll('.item img, .part img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
+		document.querySelectorAll('.item img, .part img, .bike img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
 	});
 
 	/* Viewer */
