@@ -5,28 +5,10 @@
 	var text = window.gmText || {};
 	root.classList.add('js');
 
-	/* The page takes its colour from the photo nearest the middle of the screen, or the one pointed at. */
-	function setGround(el) {
-		var h = el.style.getPropertyValue('--h'), c = el.style.getPropertyValue('--c');
-		if (h && c) { root.style.setProperty('--h', h); root.style.setProperty('--c', c); }
-	}
 	var stop = [];
 	function gmPage() {
 	stop.splice(0).forEach(function (f) { f(); });
 	mix();
-	var watch = new IntersectionObserver(function (list) {
-		list.forEach(function (e) { if (e.isIntersecting) { setGround(e.target.matches('.plate') ? e.target.querySelector('img') || e.target : e.target); } });
-	}, { rootMargin: '-49% 0px -49% 0px' });
-	document.querySelectorAll('[data-ground], .prose .plate, .hero').forEach(function (el) {
-		if (!el.closest('.strip')) { watch.observe(el); }
-	});
-	stop.push(function () { watch.disconnect(); });
-	if (matchMedia('(hover: hover)').matches) {
-		document.querySelectorAll('.tile, .photo').forEach(function (el) {
-			el.addEventListener('pointerenter', function () { setGround(el); });
-		});
-	}
-
 	compare();
 	spots();
 	sorting();
@@ -34,15 +16,23 @@
 	onScroll();
 	}
 
-	/* Bar: clear over the opening photo, away when scrolling down, back when scrolling up. */
+	/* The bar leaves when you scroll down and comes back when you scroll up, in the colour of the section you are in. */
 	var bar = document.querySelector('[data-bar]'), last = scrollY;
 	function onScroll() {
-		var y = Math.max(0, scrollY), hero = document.querySelector('.hero, .story-photo');
-		var edge = hero ? hero.offsetTop + hero.offsetHeight - 90 : 10;
-		bar.toggleAttribute('data-solid', y > edge);
-		if (Math.abs(y - last) > 6) { bar.toggleAttribute('data-away', y > last && y > 160); last = y; }
+		var y = Math.max(0, scrollY), hero = document.querySelector('.hero');
+		var over = hero && y < hero.offsetHeight - 120;
+		if (Math.abs(y - last) > 6) { bar.toggleAttribute('data-away', y > last && y > 80); last = y; }
+		bar.toggleAttribute('data-clear', !!over);
+		var plate = '';
+		document.querySelectorAll('[data-plate]').forEach(function (el) {
+			var r = el.getBoundingClientRect();
+			if (r.top <= 40 && r.bottom > 40) { plate = el.dataset.plate; }
+		});
+		bar.className = 'bar ' + plate;
+		root.style.setProperty('--bar', bar.hasAttribute('data-away') || over ? '0px' : bar.offsetHeight + 'px');
 	}
 	addEventListener('scroll', onScroll, { passive: true });
+	addEventListener('resize', onScroll);
 
 	/* Phone menu */
 	var menu = document.querySelector('[data-menu]');
@@ -69,11 +59,6 @@
 			}
 		}
 		top.filter(function (el) { return el.dataset.id === hero.dataset.id; }).concat(slots).forEach(draw);
-		document.querySelectorAll('.row').forEach(function (row) {
-			var p = row.querySelector('.photo');
-			row.style.setProperty('--h', p.style.getPropertyValue('--h'));
-			row.style.setProperty('--c', p.style.getPropertyValue('--c'));
-		});
 	}
 
 	/* Slide between two photos. It opens with one sweep so people see that it moves. */
@@ -211,7 +196,7 @@
 
 	/* A tapped project photo grows into the top photo of the next page. */
 	document.addEventListener('click', function (e) {
-		var link = e.target.closest('.tile > a');
+		var link = e.target.closest('.card > a, .part > a');
 		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
 		var top = document.querySelector('.story-photo img, .spots-layer img');
 		if (top) { top.style.viewTransitionName = 'none'; }
@@ -220,7 +205,7 @@
 	});
 	addEventListener('pageshow', function (e) {
 		if (!e.persisted) { return; }
-		document.querySelectorAll('.tile img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
+		document.querySelectorAll('.card img, .part img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
 	});
 
 	/* Viewer */
