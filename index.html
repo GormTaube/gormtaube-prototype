@@ -3,24 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Gorm Moto website prototype</title>
-<meta name="claude:search" content="Clickable prototype of a photo-first website for a motorcycle builder and photographer. Full-screen photos, a dark background that takes its colour from the photo in view, and a swipeable photo viewer. Includes home, work, build series, bikes, story and about pages, with an options panel to compare looks.">
+<meta name="claude:search" content="Clickable prototype of a photo-first website for a motorcycle builder and photographer. Full-screen photos, a dark background that takes its colour from the photo in view, and a swipeable photo viewer. Includes home, work, build series, bikes, story and about pages, and a bike whose parts can be tapped.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="img/ShieldLogo_Black.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="theme.css?v=1798031937">
-<style>
-/* Prototype only. Not part of the theme. */
-html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
-.try { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 12; background: #fff; color: #16191a; font-size: 1rem; line-height: 1.4; }
-.try summary { padding: .7rem 1rem; cursor: pointer; list-style: none; }
-.try summary::-webkit-details-marker { display: none; }
-.try fieldset { border: 0; margin: 0; padding: .25rem 1rem .75rem; }
-.try legend { padding: 0; font-weight: 600; }
-.try label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-right: 1.25rem; }
-.try input { width: 1.15rem; height: 1.15rem; accent-color: #16191a; margin: 0; }
-@media (max-width: 860px) { .try { inset: max(1.1rem, env(safe-area-inset-top)) auto auto 50%; translate: -50% 0; width: max-content; } }
-.try :focus-visible { outline-color: #16191a; }
-</style>
+<link rel="stylesheet" href="theme.css?v=1798046702">
 </head>
 <body class="has-hero">
 <header class="bar" data-bar>
@@ -92,7 +79,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 		<h2 id="t-bikes">Bikes</h2>
 	</header>
 	<div class="tiles">
-		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
+		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3><p class="note">Tap through the parts</p></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
 </section>
 
 <p class="to-photos"><a class="big-link" href="#photos">See all photos</a></p>
@@ -109,10 +96,6 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 		<p>&copy; 2026 Gorm Taube</p>
 	</div>
 </footer>
-<details class="try"><summary>Compare looks</summary>
-<fieldset><legend>Background</legend><label><input type="radio" name="g" id="g-dark" value="dark" checked>Dark</label><label><input type="radio" name="g" id="g-light" value="light">Light</label></fieldset>
-<fieldset><legend>Colour from the photos</legend><label><input type="radio" name="n" id="n-on" value="" checked>On</label><label><input type="radio" name="n" id="n-off" value="1">Off</label></fieldset>
-</details>
 <template id="p-home" data-vars="--h:73;--c:0.03" data-hero="1" data-title="Gorm Taube &#8211; One Man Army">
 <section class="hero" data-ground style="--h:73;--c:0.03">
 		<picture>
@@ -150,7 +133,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 		<h2 id="t-bikes">Bikes</h2>
 	</header>
 	<div class="tiles">
-		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
+		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3><p class="note">Tap through the parts</p></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
 </section>
 
 <p class="to-photos"><a class="big-link" href="#photos">See all photos</a></p>
@@ -179,7 +162,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Akin: Japan</h1>
 				<p class="note">2026</p>			</div>
 		</header>
-		<div class="prose"><p>In collaboration with Akin Moto, BMW Motorrad, Quad Lock, and Pinlock, we set out for Japan, our third adventure together. We shot Tokyo at night, weaving through the C1 and C2 loops past the Rainbow Bridge as the city lit up around us. Then we left the skyline behind, circling Mt Fuji through Hakone.</p>
+				<div class="prose"><p>In collaboration with Akin Moto, BMW Motorrad, Quad Lock, and Pinlock, we set out for Japan, our third adventure together. We shot Tokyo at night, weaving through the C1 and C2 loops past the Rainbow Bridge as the city lit up around us. Then we left the skyline behind, circling Mt Fuji through Hakone.</p>
 <figure class="plate"><img data-full="img/AkinJapan_05.jpg" style="--h:86;--c:0.022" decoding="async" class="alignnone size-full wp-image-16" src="img/AkinJapan_05.jpg" alt="" width="1464" height="823" sizes="100vw" /></figure><figure class="plate"><img data-full="img/AkinJapan_12.jpg" style="--h:50;--c:0.012" decoding="async" class="alignnone size-full wp-image-17" src="img/AkinJapan_12.jpg" alt="" width="1464" height="823" sizes="100vw" /></figure>
 </div>
 	</article>
@@ -195,7 +178,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Akin Moto x Gorm Taube – The Gorm Moto Glove</h1>
 				<p class="note">2026</p>			</div>
 		</header>
-		<div class="prose"><p>After the Anorak, it made sense to keep going. Akin Moto and I built this glove as the natural extension of that piece, something to pair with it and round out the kit for whatever the ride throws at you. Together they’re the combo I reach for now, shell on top, glove on the hands.</p>
+				<div class="prose"><p>After the Anorak, it made sense to keep going. Akin Moto and I built this glove as the natural extension of that piece, something to pair with it and round out the kit for whatever the ride throws at you. Together they’re the combo I reach for now, shell on top, glove on the hands.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -210,7 +193,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Akin: Sardinia</h1>
 				<p class="note">2025</p>			</div>
 		</header>
-		<div class="prose"><p>When I was invited to join a trip around Sardinia to document the journey, it was an easy “YES!” In collaboration with Akin Moto, Triumph Motorcycles, and Quad Lock, we explored Sardinia’s incredible roads and scenery. From sunrise to sunset, we rode through breathtaking landscapes.</p>
+				<div class="prose"><p>When I was invited to join a trip around Sardinia to document the journey, it was an easy “YES!” In collaboration with Akin Moto, Triumph Motorcycles, and Quad Lock, we explored Sardinia’s incredible roads and scenery. From sunrise to sunset, we rode through breathtaking landscapes.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -225,7 +208,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Akin: Tasmania</h1>
 				<p class="note">2025</p>			</div>
 		</header>
-		<div class="prose"><p>In collaboration with Akin Moto, BMW Motorcycles, and Quad Lock, we explored Tasmania’s incredible roads and scenery, making this the second adventure. Tasmania was raw, remote, and everything we hoped for. Long days on the bike took us through ancient rainforests, alpine plateaus, and windswept coastlines.</p>
+				<div class="prose"><p>In collaboration with Akin Moto, BMW Motorcycles, and Quad Lock, we explored Tasmania’s incredible roads and scenery, making this the second adventure. Tasmania was raw, remote, and everything we hoped for. Long days on the bike took us through ancient rainforests, alpine plateaus, and windswept coastlines.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -237,7 +220,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 	<h1>Bikes</h1>
 	<div class="intro"><p>Got questions, or just want to geek out about bikes and build projects? <a href="http://instagram.com/gorm_moto">Send me a message</a>, I&#8217;m always up for a chat.</p></div></header>
 	<div class="tiles">
-		<article class="tile tile-wide" style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" decoding="async" /></div><div class="tile-text"><h2>Honda NX650-R</h2></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Honda Dominator</h2></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Ducati Scrambler</h2></div></a></article><article class="tile tile-wide" style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Yamaha XT500</h2></div></a></article>	</div>
+		<article class="tile tile-wide" style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" decoding="async" /></div><div class="tile-text"><h2>Honda NX650-R</h2></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Honda Dominator</h2><p class="note">Tap through the parts</p></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Ducati Scrambler</h2></div></a></article><article class="tile tile-wide" style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Yamaha XT500</h2></div></a></article>	</div>
 </template>
 <template id="p-chasing-the-right-tail-light" data-vars="--h:30;--c:0.03" data-hero="1" data-title="Chasing the Right Tail Light &#8211; Gorm Taube">
 	<article class="story post-47 post type-post status-publish format-standard has-post-thumbnail hentry category-nx650-r">
@@ -247,7 +230,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Chasing the Right Tail Light</h1>
 				<p class="note">Part 11, 13 August 2026</p>			</div>
 		</header>
-		<div class="prose"><p>My rule for lighting on a bike: it either earns its place in the design, like a big rally light, or it disappears, like a motogadget pin or a mo.blaze ten. Tiny to the point of invisible, until you flip the switch. Tail lights break that rule a bit.</p>
+				<div class="prose"><p>My rule for lighting on a bike: it either earns its place in the design, like a big rally light, or it disappears, like a motogadget pin or a mo.blaze ten. Tiny to the point of invisible, until you flip the switch. Tail lights break that rule a bit.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -262,7 +245,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Color between the lines</h1>
 				<p class="note">Part 12, 19 August 2026</p>			</div>
 		</header>
-		<div class="prose"><p>I’ve started laying down the lines I want the bodywork on the new build to follow. Nothing is built yet. This is all Photoshop, pure pixel pushing on top of a photo of the bike, a first attempt at deciding where things should sit. Proportions and lines are what make or break these bikes.</p>
+				<div class="prose"><p>I’ve started laying down the lines I want the bodywork on the new build to follow. Nothing is built yet. This is all Photoshop, pure pixel pushing on top of a photo of the bike, a first attempt at deciding where things should sit. Proportions and lines are what make or break these bikes.</p>
 </div>
 	</article>
 		<p class="caught-up">That is where the build is right now. <a href="#nx650-r-build-series">See the whole build</a></p>
@@ -275,7 +258,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Designing the Hidden Stuff</h1>
 				<p class="note">Part 9, 10 October 2025</p>			</div>
 		</header>
-		<div class="prose"><p>Progress on the NX650-R has moved into the part of the build that no one really sees but makes all the difference in how the bike feels. I have been deep in the electrical system, trying to hide as much as possible and keep the lines of the bike clean.</p>
+				<div class="prose"><p>Progress on the NX650-R has moved into the part of the build that no one really sees but makes all the difference in how the bike feels. I have been deep in the electrical system, trying to hide as much as possible and keep the lines of the bike clean.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -290,7 +273,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Ducati Scrambler</h1>
 							</div>
 		</header>
-		<div class="prose"><h6>Full Throttle<br />
+				<div class="prose"><h6>Full Throttle<br />
 2016</h6>
 <p>The Scrambler was bought in California as my daily commuter and adventure machine during our stay in the states. When time came to move back I just couldn’t get my self to sell it and it got shipped over and imported to Sweden.</p>
 </div>
@@ -307,7 +290,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Electrical System</h1>
 				<p class="note">Part 2, 9 December 2024</p>			</div>
 		</header>
-		<div class="prose"><p>Modern tech makes the process simpler and faster than ever.</p>
+				<div class="prose"><p>Modern tech makes the process simpler and faster than ever.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -322,7 +305,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Engine in, carb on, and details starting to matter</h1>
 				<p class="note">Part 6, 27 June 2025</p>			</div>
 		</header>
-		<div class="prose"><p>With the engine back in the frame, things are finally starting to feel like a real bike again. It’s a big moment in any build. The point where parts stop living in boxes and start living together.</p>
+				<div class="prose"><p>With the engine back in the frame, things are finally starting to feel like a real bike again. It’s a big moment in any build. The point where parts stop living in boxes and start living together.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -337,7 +320,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Forks On – Now What Front Wheel?</h1>
 				<p class="note">Part 5, 5 June 2025</p>			</div>
 		</header>
-		<div class="prose"><p>Another step forward in the NX650-R build: the new front end is on. Forks, front wheel, and brake setup from a 2007 CRF450 are now mounted, and the bike is finally starting to take on the stance I’ve been chasing.</p>
+				<div class="prose"><p>Another step forward in the NX650-R build: the new front end is on. Forks, front wheel, and brake setup from a 2007 CRF450 are now mounted, and the bike is finally starting to take on the stance I’ve been chasing.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -352,22 +335,99 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Fuel Motorcycles</h1>
 				<p class="note">2025</p>			</div>
 		</header>
-		<div class="prose"><p>Creating launch visuals for Fuel Motorcycles’ rain gear meant embracing the elements head-on. Shot on stormy beaches and slick, rain-soaked roads, this project was all about capturing gear in its natural habitat, doing what it’s made for.</p>
+				<div class="prose"><p>Creating launch visuals for Fuel Motorcycles’ rain gear meant embracing the elements head-on. Shot on stormy beaches and slick, rain-soaked roads, this project was all about capturing gear in its natural habitat, doing what it’s made for.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
 		<p class="next-label">Next project</p>
 		<article class="tile tile-wide" style="--h:65;--c:0.019" data-ground><a href="#akin-tasmania"><div class="tile-photo"><img width="1464" height="823" src="img/AkinTasmania_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Tasmania</h2><p class="note">2025</p></div></a></article>	</nav>
 		</template>
-<template id="p-honda-dominator" data-vars="--h:71;--c:0.022" data-hero="1" data-title="Honda Dominator &#8211; Gorm Taube">
+<template id="p-honda-dominator" data-vars="--h:71;--c:0.022" data-hero="0" data-title="Honda Dominator &#8211; Gorm Taube">
 	<article class="story post-51 post type-post status-publish format-standard has-post-thumbnail hentry category-bikes">
 		<header class="story-head">
-						<div class="story-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
 						<div class="story-title">
 				<h1>Honda Dominator</h1>
 							</div>
 		</header>
-		<div class="prose"><h6>NX650 RD08<br />
+			<section class="spots" data-spots aria-label="Parts on this bike" style="--h:71;--c:0.022">
+		<div class="spots-stage">
+			<div class="spots-layer" style="--r:1.7789">
+				<img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 340vw, 170vw" loading="eager" fetchpriority="high" draggable="false" decoding="async" />								<button type="button" class="spot" data-i="0" style="left:63.6%;top:24%" aria-label="Rally tower" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="1" style="left:50%;top:14.8%" aria-label="Bars and controls" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="2" style="left:48.8%;top:33%" aria-label="Tank" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="3" style="left:56.6%;top:37%" aria-label="Front end" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="4" style="left:69%;top:68%" aria-label="Front wheel" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="5" style="left:49.8%;top:71%" aria-label="Skid plate" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="6" style="left:41%;top:62.6%" aria-label="Engine" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="7" style="left:26%;top:45.5%" aria-label="Exhaust" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="8" style="left:25.6%;top:72%" aria-label="Rear wheel" tabindex="-1"></button>
+								<button type="button" class="spot" data-i="9" style="left:26.5%;top:31.5%" aria-label="Luggage" tabindex="-1"></button>
+							</div>
+		</div>
+		<div class="spots-below">
+			<div class="spots-text" aria-live="polite">
+				<p class="spots-hint" data-hint>Tap a part to see what is fitted.</p>
+								<div class="spots-part" data-part hidden>
+					<h2>Rally tower</h2>
+					<p>My own Gorm Moto Rally Tower, with LSK Electronics LED projection headlights for low and high beam.</p>
+					<p><a href="https://shop.gormtaube.com/products/nx650-rally-tower">See it in the shop</a></p>				</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Bars and controls</h2>
+					<p>Renthal 971 Street Fighter bars, Domino Racing grips and throttle, Acerbis Rally Brush handguards and a Brembo 15RCS brake master cylinder.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Tank</h2>
+					<p>Acerbis, 23 litres.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Front end</h2>
+					<p>Upside-down forks and triple clamps from a 2007 CRF450, on a custom stem. Acerbis fork guards.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Front wheel</h2>
+					<p>19 inch Excel rim, 19x2.15, with a Mitas Enduro Trail XT+ in 110/80-19. Moto-Master Nitro brake disc.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Skid plate</h2>
+					<p>Gorm Moto Skid Plate.</p>
+					<p><a href="https://shop.gormtaube.com/products/nx650-skid-plate">See it in the shop</a></p>				</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Engine</h2>
+					<p>Oversize bore with a Wiseco piston, a Mikuni TM40 carburettor and a K&amp;N filter.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Exhaust</h2>
+					<p>Big Gun headers into a Yoshimura RS-2 slip-on, both made for the XR650L. The mid-pipe is modified to fit.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Rear wheel</h2>
+					<p>17 inch Excel rim, 17x3.50, with a Mitas Enduro Trail XT+ in 140/80-17. Galfer wave disc.</p>
+									</div>
+								<div class="spots-part" data-part hidden>
+					<h2>Luggage</h2>
+					<p>Kriega Rally Pack on a Gorm Moto Rear Luggage Rack.</p>
+					<p><a href="https://shop.gormtaube.com/products/nx650-rear-luggage-rack">See it in the shop</a></p>				</div>
+								<p class="spots-steps" data-steps hidden>
+					<button type="button" data-step="-1">Previous</button>
+					<button type="button" data-step="1">Next</button>
+					<button type="button" data-out>Whole bike</button>
+				</p>
+			</div>
+			<ul class="spots-list">
+								<li><button type="button" data-i="0" aria-pressed="false">Rally tower</button></li>
+								<li><button type="button" data-i="1" aria-pressed="false">Bars and controls</button></li>
+								<li><button type="button" data-i="2" aria-pressed="false">Tank</button></li>
+								<li><button type="button" data-i="3" aria-pressed="false">Front end</button></li>
+								<li><button type="button" data-i="4" aria-pressed="false">Front wheel</button></li>
+								<li><button type="button" data-i="5" aria-pressed="false">Skid plate</button></li>
+								<li><button type="button" data-i="6" aria-pressed="false">Engine</button></li>
+								<li><button type="button" data-i="7" aria-pressed="false">Exhaust</button></li>
+								<li><button type="button" data-i="8" aria-pressed="false">Rear wheel</button></li>
+								<li><button type="button" data-i="9" aria-pressed="false">Luggage</button></li>
+							</ul>
+		</div>
+	</section>
+			<div class="prose"><h6>NX650 RD08<br />
 2001</h6>
 <p>This bike was bought back in 2015 as a commuter and a no-modifications bike to run along side my then project bike a 1979 SR500. The project never got finished and lets say the NX didn’t really stay un-modified.. I always been drawn to heavy duty looking machines and the motocross world.</p>
 </div>
@@ -384,7 +444,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Honda NX650-R</h1>
 							</div>
 		</header>
-		<div class="prose"><h6>NX650 RD04<br />
+				<div class="prose"><h6>NX650 RD04<br />
 1994</h6>
 <p>Bike build in-progress.. more to come..</p>
 </div>
@@ -401,7 +461,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Just a pile of parts. With a plan. Kinda.</h1>
 				<p class="note">Part 7, 6 August 2025</p>			</div>
 		</header>
-		<div class="prose"><p>Half the fun in building a bike like this is the hunt. Digging through catalogs, messaging people, chasing that one part that fits both the build and the feeling.</p>
+				<div class="prose"><p>Half the fun in building a bike like this is the hunt. Digging through catalogs, messaging people, chasing that one part that fits both the build and the feeling.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -416,7 +476,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Looped Frame</h1>
 				<p class="note">Part 3, 2 February 2025</p>			</div>
 		</header>
-		<div class="prose"><p>A lot has been happening behind the scenes, not just in my studio, but over at Olof’s (@twowheeled) as well. He’s chopped up the frame and made the key modifications that will serve as the foundation for this build.</p>
+				<div class="prose"><p>A lot has been happening behind the scenes, not just in my studio, but over at Olof’s (@twowheeled) as well. He’s chopped up the frame and made the key modifications that will serve as the foundation for this build.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -449,7 +509,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Planning the Front End Swap</h1>
 				<p class="note">Part 4, 26 May 2025</p>			</div>
 		</header>
-		<div class="prose"><p>There’s always been this idea floating around in my head: adding a proper set of USD forks to the NX650. It’s one of those mods that just makes sense for where I want to take the bike.</p>
+				<div class="prose"><p>There’s always been this idea floating around in my head: adding a proper set of USD forks to the NX650. It’s one of those mods that just makes sense for where I want to take the bike.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -472,7 +532,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Rear End Coming Together (and a Tank That Didn’t Make It)</h1>
 				<p class="note">Part 10, 9 August 2026</p>			</div>
 		</header>
-		<div class="prose"><p>It has been quieter here than I would like, but the build has kept moving. Two things happened since the last update: the frame finally got scanned, and the tank I had been working on turned out to be a dead end.</p>
+				<div class="prose"><p>It has been quieter here than I would like, but the build has kept moving. Two things happened since the last update: the frame finally got scanned, and the tank I had been working on turned out to be a dead end.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -487,7 +547,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Stance Dialed In</h1>
 				<p class="note">Part 8, 10 October 2025</p>			</div>
 		</header>
-		<div class="prose"><p>The pace on this build has been slower than I originally planned, but this stage finally feels like a turning point. Getting the wheels on changes everything. It is the moment where the bike stops feeling like a pile of parts and starts looking like a machine again.</p>
+				<div class="prose"><p>The pace on this build has been slower than I originally planned, but this stage finally feels like a turning point. Getting the wheels on changes everything. It is the moment where the bike stops feeling like a pile of parts and starts looking like a machine again.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -502,7 +562,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>The Start of a New Build</h1>
 				<p class="note">Part 1, 26 November 2024</p>			</div>
 		</header>
-		<div class="prose"><p>The engine is out, and the frame is off for some re-adjustments.</p>
+				<div class="prose"><p>The engine is out, and the frame is off for some re-adjustments.</p>
 </div>
 	</article>
 		<nav class="next" aria-label="Next">
@@ -517,7 +577,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 				<h1>Yamaha XT500</h1>
 							</div>
 		</header>
-		<div class="prose"><h6>XT500<br />
+				<div class="prose"><h6>XT500<br />
 1981</h6>
 <p>There’s something about a single-cylinder, simple bike. The SR/XT/TT have such a good base and proportions and have proven to last over and over. I have a SR500 hiding in the back that was ment to get an offroad/tracker makeover but it’s been a slow process.</p>
 </div>
@@ -528,7 +588,7 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 		</template>
 
 <script>window.gmText = {"close": "Close", "prev": "Previous photo", "next": "Next photo", "viewer": "Photo viewer", "open": "Open photo"};</script>
-<script src="theme.js?v=1798031937"></script>
+<script src="theme.js?v=1798046702"></script>
 <script>
 {
 	const root = document.documentElement, main = document.getElementById('main'), seen = {};
@@ -558,9 +618,6 @@ html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
 		if (a.getAttribute('href') === '#' + here) { clicked = false; document.querySelector('[data-menu]').close(); scrollTo(0, 0); }
 	});
 	addEventListener('hashchange', go);
-	document.querySelectorAll('.try input').forEach(i => i.addEventListener('change', () => {
-		if (i.name === 'g') root.className = 'js ground-' + i.value; else root.toggleAttribute('data-neutral', !!i.value);
-	}));
 	mark(); go();
 }
 </script>

@@ -28,6 +28,7 @@
 
 	photoMore();
 	compare();
+	spots();
 	sorting();
 	viewer();
 	onScroll();
@@ -94,6 +95,58 @@
 		});
 	}
 
+	/* Parts on a bike: move the photo in on the chosen part. */
+	function spots() {
+		document.querySelectorAll('[data-spots]').forEach(function (el) {
+			var stage = el.querySelector('.spots-stage'), layer = el.querySelector('.spots-layer');
+			var marks = el.querySelectorAll('.spot'), list = el.querySelectorAll('.spots-list button'), parts = el.querySelectorAll('[data-part]');
+			var steps = el.querySelector('[data-steps]'), hint = el.querySelector('[data-hint]'), at = -1;
+			function draw() {
+				if (at < 0) { layer.style.transform = ''; return; }
+				var W = stage.clientWidth, H = stage.clientHeight, w = layer.offsetWidth, h = layer.offsetHeight, L = layer.offsetLeft;
+				var s = W < 700 ? 2.5 : 1.75;
+				var x = W / 2 - L - parseFloat(marks[at].style.left) / 100 * w * s, y = H / 2 - parseFloat(marks[at].style.top) / 100 * h * s;
+				x = Math.min(-L, Math.max(W - L - w * s, x));
+				y = Math.min(0, Math.max(H - h * s, y));
+				layer.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+			}
+			function pick(i) {
+				at = i;
+				el.toggleAttribute('data-in', i >= 0);
+				hint.hidden = i >= 0;
+				steps.hidden = i < 0;
+				parts.forEach(function (p, k) { p.hidden = k !== i; });
+				list.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+				draw();
+			}
+			function show() {
+				var r = stage.getBoundingClientRect();
+				if (r.top < 0 || r.bottom > innerHeight) { stage.scrollIntoView({ block: r.height > innerHeight * 0.95 ? 'start' : 'center', behavior: calm ? 'auto' : 'smooth' }); }
+			}
+			function step(d) { pick((at + d + parts.length) % parts.length); }
+			marks.forEach(function (b, i) { b.addEventListener('click', function (e) { e.stopPropagation(); pick(i); show(); }); });
+			list.forEach(function (b, i) {
+				b.addEventListener('click', function () {
+					pick(at === i ? -1 : i);
+					show();
+				});
+			});
+			el.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { step(+b.dataset.step); }); });
+			el.querySelector('[data-out]').addEventListener('click', function () { var i = at; pick(-1); list[i].focus({ preventScroll: true }); });
+			var x0 = null, slid = false;
+			stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; slid = false; });
+			stage.addEventListener('pointerup', function (e) {
+				var d = e.clientX - x0;
+				if (x0 !== null && at >= 0 && Math.abs(d) > 45) { slid = true; step(d < 0 ? 1 : -1); }
+				x0 = null;
+			});
+			stage.addEventListener('click', function () { if (at >= 0 && !slid) { pick(-1); } });
+			el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && at >= 0) { pick(-1); } });
+			addEventListener('resize', draw);
+			stop.push(function () { removeEventListener('resize', draw); });
+		});
+	}
+
 	/* Photo wall: latest first, or in order of colour with the greys last. */
 	function sorting() {
 		var wall = document.querySelector('[data-wall]');
@@ -126,7 +179,7 @@
 	document.addEventListener('click', function (e) {
 		var link = e.target.closest('.tile > a');
 		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
-		var top = document.querySelector('.story-photo img');
+		var top = document.querySelector('.story-photo img, .spots-layer img');
 		if (top) { top.style.viewTransitionName = 'none'; }
 		var img = link.querySelector('img');
 		if (img) { img.style.viewTransitionName = 'plate'; }
