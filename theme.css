@@ -33,7 +33,7 @@ p { margin: 0; }
 .keep { white-space: nowrap; }
 button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
 .icon { display: block; width: 2rem; height: 2rem; flex: none; }
-.who { display: inline-block; width: 100%; color: var(--soft); }
+.who { display: inline-block; vertical-align: top; width: 100%; color: var(--soft); }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 .shop :focus-visible { outline-color: var(--char); }
 .skip { position: absolute; left: -999px; z-index: 20; }
