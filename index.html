@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="ground-dark" style="--h:73;--c:0.03">
+<head>
+<meta charset="utf-8">
+<title>Gorm Moto website prototype</title>
+<meta name="claude:search" content="Clickable prototype of a photo-first website for a motorcycle builder and photographer. Full-screen photos, a dark background that takes its colour from the photo in view, and a swipeable photo viewer. Includes home, work, build series, bikes, story and about pages, with an options panel to compare looks.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="img/ShieldLogo_Black.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Prototype only. Not part of the theme. */
+html[data-neutral] { --ground: oklch(var(--ground-l) .003 230) !important; }
+.try { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 12; background: #fff; color: #16191a; font-size: 1rem; line-height: 1.4; }
+.try summary { padding: .7rem 1rem; cursor: pointer; list-style: none; }
+.try summary::-webkit-details-marker { display: none; }
+.try fieldset { border: 0; margin: 0; padding: .25rem 1rem .75rem; }
+.try legend { padding: 0; font-weight: 600; }
+.try label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-right: 1.25rem; }
+.try input { width: 1.15rem; height: 1.15rem; accent-color: #16191a; margin: 0; }
+@media (max-width: 860px) { .try { inset: max(1.1rem, env(safe-area-inset-top)) auto auto 50%; translate: -50% 0; width: max-content; } }
+.try :focus-visible { outline-color: #16191a; }
+</style>
+</head>
+<body class="has-hero">
+<header class="bar" data-bar>
+	<a class="logo" href="#home"><img width="300" height="300" src="img/ShieldLogo_Black.png" class="logo-img" alt="Gorm Taube" loading="eager" decoding="async" fetchpriority="high" sizes="(max-width: 300px) 100vw, 300px" /></a>
+	<nav class="bar-nav" aria-label="Main"><ul id="menu-main" class="menu"><li id="menu-item-49" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-49"><a href="#home" aria-current="page">Home</a></li>
+<li id="menu-item-50" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-50"><a href="https://shop.gormtaube.com">Shop</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-51"><a href="#portfolio">Work</a></li>
+<li id="menu-item-52" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-52"><a href="#about">About</a></li>
+<li id="menu-item-53" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-53"><a href="#bikes">Bikes</a>
+<ul class="sub-menu">
+	<li id="menu-item-54" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="#nx650-r-build-series">NX650-R Build Series</a></li>
+</ul>
+</li>
+</ul></nav>
+	<button class="menu-open" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" data-menu aria-label="Menu">
+	<div class="sheet-top">
+		<span class="logo"><img width="300" height="300" src="img/ShieldLogo_Black.png" class="logo-img" alt="Gorm Taube" loading="eager" decoding="async" sizes="(max-width: 300px) 100vw, 300px" /></span>
+		<button type="button" data-menu-close>Close</button>
+	</div>
+	<nav aria-label="Main"><ul id="menu-main-1" class="sheet-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-49"><a href="#home" aria-current="page">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-50"><a href="https://shop.gormtaube.com">Shop</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-51"><a href="#portfolio">Work</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-52"><a href="#about">About</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-53"><a href="#bikes">Bikes</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="#nx650-r-build-series">NX650-R Build Series</a></li>
+</ul>
+</li>
+</ul></nav>
+</dialog>
+<main id="main">
+<section class="hero" data-ground style="--h:73;--c:0.03">
+		<picture>
+		<source media="(max-aspect-ratio: 1/1)" srcset="img/260602-30.jpg" sizes="100vw">
+		<img width="972" height="645" src="img/260531-45.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />	</picture>
+		<h1>Rider, builder, photographer. Based in Varberg, Sweden.</h1>
+</section>
+
+<section class="photos" aria-label="Photos"><div class="row row-2" style="--sum:1.3269;--h:23;--c:0.03" data-ground><a class="photo" href="img/260602-26.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:23;--c:0.03" aria-label="Open photo"><img width="546" height="823" src="img/260602-26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/260602-15.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:60;--c:0.018" aria-label="Open photo"><img width="546" height="823" src="img/260602-15.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a></div><div class="row row-1" style="--sum:1.507;--h:66;--c:0.03" data-ground><a class="photo" href="img/11-28.jpg" data-photo data-w="972" data-h="645" style="--r:1.507;--h:66;--c:0.03" aria-label="Open photo"><img width="972" height="645" src="img/11-28.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></a></div><div class="row row-3" style="--sum:1.9891;--h:89;--c:0.029" data-ground><a class="photo" href="img/260531-42.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:89;--c:0.029" aria-label="Open photo"><img width="546" height="823" src="img/260531-42.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/260531-26.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:51;--c:0.025" aria-label="Open photo"><img width="546" height="823" src="img/260531-26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/04-35.jpg" data-photo data-w="545" data-h="823" style="--r:0.6622;--h:60;--c:0.024" aria-label="Open photo"><img width="545" height="823" src="img/04-35.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a></div></section>
+
+<section class="part" aria-labelledby="t-work">
+	<header class="part-head">
+		<h2 id="t-work">Work</h2>
+		<a href="#portfolio">See all work</a>
+	</header>
+	<div class="tiles">
+		<article class="tile tile-wide" style="--h:137;--c:0.012" data-ground><a href="#akin-moto-x-gorm-taube-the-gorm-moto-glove"><div class="tile-photo"><img width="1464" height="823" src="img/AG_Gloves_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Akin Moto x Gorm Taube – The Gorm Moto Glove</h3><p class="note">2026</p></div></a></article><article class="tile " style="--h:41;--c:0.026" data-ground><a href="#akin-japan"><div class="tile-photo"><img width="1464" height="823" src="img/AkinJapan_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Akin: Japan</h3><p class="note">2026</p></div></a></article><article class="tile " style="--h:193;--c:0.014" data-ground><a href="#fuel-motorcycles"><div class="tile-photo"><img width="1464" height="823" src="img/Fuel_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Fuel Motorcycles</h3><p class="note">2025</p></div></a></article>	</div>
+</section>
+
+<section class="photos" aria-label="More photos"><div class="row row-1" style="--sum:1.507;--h:62;--c:0.022" data-ground><a class="photo" href="img/04-19.jpg" data-photo data-w="972" data-h="645" style="--r:1.507;--h:62;--c:0.022" aria-label="Open photo"><img width="972" height="645" src="img/04-19.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></a></div><div class="row row-2" style="--sum:1.3256;--h:79;--c:0.024" data-ground><a class="photo" href="img/02-86.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:79;--c:0.024" aria-label="Open photo"><img width="546" height="823" src="img/02-86.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/02-75.jpg" data-photo data-w="545" data-h="823" style="--r:0.6622;--h:49;--c:0.02" aria-label="Open photo"><img width="545" height="823" src="img/02-75.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a></div></section>
+
+<section class="part" aria-labelledby="t-build">
+	<header class="part-head">
+		<h2 id="t-build">NX650-R build</h2>
+		<a href="#nx650-r-build-series">See the whole build</a>
+	</header>
+	<div class="strip" tabindex="0" role="group" aria-label="Latest build parts, scroll sideways">
+		<article class="tile " style="--h:76;--c:0.02" data-ground><a href="#color-between-the-lines"><div class="tile-photo"><img width="1464" height="823" src="img/TankLines.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Color between the lines</h3><p class="note">Part 12, 19 August 2026</p></div></a></article><article class="tile " style="--h:30;--c:0.03" data-ground><a href="#chasing-the-right-tail-light"><div class="tile-photo"><img width="1464" height="823" src="img/TailLight.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Chasing the Right Tail Light</h3><p class="note">Part 11, 13 August 2026</p></div></a></article><article class="tile " style="--h:74;--c:0.03" data-ground><a href="#rear-end-coming-together-and-a-tank-that-didnt-make-it"><div class="tile-photo"><img width="1464" height="823" src="img/RearEnd.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Rear End Coming Together (and a Tank That Didn’t Make It)</h3><p class="note">Part 10, 9 August 2026</p></div></a></article><article class="tile " style="--h:76;--c:0.017" data-ground><a href="#stance-dialed-in"><div class="tile-photo"><img width="1464" height="823" src="img/Post_008.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Stance Dialed In</h3><p class="note">Part 8, 10 October 2025</p></div></a></article>	</div>
+</section>
+
+<section class="photos" aria-label="More photos"></section>
+
+<section class="part" aria-labelledby="t-bikes">
+	<header class="part-head">
+		<h2 id="t-bikes">Bikes</h2>
+	</header>
+	<div class="tiles">
+		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
+</section>
+
+</main>
+<footer class="foot">
+	<div class="foot-shop">
+		<p>I also make parts for the Honda NX650.</p>
+		<a class="big-link" href="https://shop.gormtaube.com">Visit the shop</a>
+	</div>
+	<div class="foot-end">
+		<p><a href="https://www.instagram.com/gorm_moto">Instagram</a></p>
+		<p>gorm [at] gormtaube.com</p>
+		<p>&copy; 2026 Gorm Taube</p>
+	</div>
+</footer>
+<details class="try"><summary>Compare looks</summary>
+<fieldset><legend>Background</legend><label><input type="radio" name="g" id="g-dark" value="dark" checked>Dark</label><label><input type="radio" name="g" id="g-light" value="light">Light</label></fieldset>
+<fieldset><legend>Colour from the photos</legend><label><input type="radio" name="n" id="n-on" value="" checked>On</label><label><input type="radio" name="n" id="n-off" value="1">Off</label></fieldset>
+</details>
+<template id="p-home" data-vars="--h:73;--c:0.03" data-hero="1" data-title="Gorm Taube &#8211; One Man Army">
+<section class="hero" data-ground style="--h:73;--c:0.03">
+		<picture>
+		<source media="(max-aspect-ratio: 1/1)" srcset="img/260602-30.jpg" sizes="100vw">
+		<img width="972" height="645" src="img/260531-45.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />	</picture>
+		<h1>Rider, builder, photographer. Based in Varberg, Sweden.</h1>
+</section>
+
+<section class="photos" aria-label="Photos"><div class="row row-2" style="--sum:1.3269;--h:23;--c:0.03" data-ground><a class="photo" href="img/260602-26.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:23;--c:0.03" aria-label="Open photo"><img width="546" height="823" src="img/260602-26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/260602-15.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:60;--c:0.018" aria-label="Open photo"><img width="546" height="823" src="img/260602-15.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a></div><div class="row row-1" style="--sum:1.507;--h:66;--c:0.03" data-ground><a class="photo" href="img/11-28.jpg" data-photo data-w="972" data-h="645" style="--r:1.507;--h:66;--c:0.03" aria-label="Open photo"><img width="972" height="645" src="img/11-28.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></a></div><div class="row row-3" style="--sum:1.9891;--h:89;--c:0.029" data-ground><a class="photo" href="img/260531-42.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:89;--c:0.029" aria-label="Open photo"><img width="546" height="823" src="img/260531-42.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/260531-26.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:51;--c:0.025" aria-label="Open photo"><img width="546" height="823" src="img/260531-26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/04-35.jpg" data-photo data-w="545" data-h="823" style="--r:0.6622;--h:60;--c:0.024" aria-label="Open photo"><img width="545" height="823" src="img/04-35.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" decoding="async" /></a></div></section>
+
+<section class="part" aria-labelledby="t-work">
+	<header class="part-head">
+		<h2 id="t-work">Work</h2>
+		<a href="#portfolio">See all work</a>
+	</header>
+	<div class="tiles">
+		<article class="tile tile-wide" style="--h:137;--c:0.012" data-ground><a href="#akin-moto-x-gorm-taube-the-gorm-moto-glove"><div class="tile-photo"><img width="1464" height="823" src="img/AG_Gloves_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Akin Moto x Gorm Taube – The Gorm Moto Glove</h3><p class="note">2026</p></div></a></article><article class="tile " style="--h:41;--c:0.026" data-ground><a href="#akin-japan"><div class="tile-photo"><img width="1464" height="823" src="img/AkinJapan_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Akin: Japan</h3><p class="note">2026</p></div></a></article><article class="tile " style="--h:193;--c:0.014" data-ground><a href="#fuel-motorcycles"><div class="tile-photo"><img width="1464" height="823" src="img/Fuel_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Fuel Motorcycles</h3><p class="note">2025</p></div></a></article>	</div>
+</section>
+
+<section class="photos" aria-label="More photos"><div class="row row-1" style="--sum:1.507;--h:62;--c:0.022" data-ground><a class="photo" href="img/04-19.jpg" data-photo data-w="972" data-h="645" style="--r:1.507;--h:62;--c:0.022" aria-label="Open photo"><img width="972" height="645" src="img/04-19.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></a></div><div class="row row-2" style="--sum:1.3256;--h:79;--c:0.024" data-ground><a class="photo" href="img/02-86.jpg" data-photo data-w="546" data-h="823" style="--r:0.6634;--h:79;--c:0.024" aria-label="Open photo"><img width="546" height="823" src="img/02-86.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a><a class="photo" href="img/02-75.jpg" data-photo data-w="545" data-h="823" style="--r:0.6622;--h:49;--c:0.02" aria-label="Open photo"><img width="545" height="823" src="img/02-75.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></a></div></section>
+
+<section class="part" aria-labelledby="t-build">
+	<header class="part-head">
+		<h2 id="t-build">NX650-R build</h2>
+		<a href="#nx650-r-build-series">See the whole build</a>
+	</header>
+	<div class="strip" tabindex="0" role="group" aria-label="Latest build parts, scroll sideways">
+		<article class="tile " style="--h:76;--c:0.02" data-ground><a href="#color-between-the-lines"><div class="tile-photo"><img width="1464" height="823" src="img/TankLines.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Color between the lines</h3><p class="note">Part 12, 19 August 2026</p></div></a></article><article class="tile " style="--h:30;--c:0.03" data-ground><a href="#chasing-the-right-tail-light"><div class="tile-photo"><img width="1464" height="823" src="img/TailLight.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Chasing the Right Tail Light</h3><p class="note">Part 11, 13 August 2026</p></div></a></article><article class="tile " style="--h:74;--c:0.03" data-ground><a href="#rear-end-coming-together-and-a-tank-that-didnt-make-it"><div class="tile-photo"><img width="1464" height="823" src="img/RearEnd.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Rear End Coming Together (and a Tank That Didn’t Make It)</h3><p class="note">Part 10, 9 August 2026</p></div></a></article><article class="tile " style="--h:76;--c:0.017" data-ground><a href="#stance-dialed-in"><div class="tile-photo"><img width="1464" height="823" src="img/Post_008.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 84vw, 56vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Stance Dialed In</h3><p class="note">Part 8, 10 October 2025</p></div></a></article>	</div>
+</section>
+
+<section class="photos" aria-label="More photos"></section>
+
+<section class="part" aria-labelledby="t-bikes">
+	<header class="part-head">
+		<h2 id="t-bikes">Bikes</h2>
+	</header>
+	<div class="tiles">
+		<article class="tile " style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda NX650-R</h3></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Honda Dominator</h3></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Ducati Scrambler</h3></div></a></article><article class="tile " style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h3>Yamaha XT500</h3></div></a></article>	</div>
+</section>
+
+</template>
+<template id="p-about" data-vars="" data-hero="0" data-title="About &#8211; Gorm Taube">
+	<article class="plain post-48 page type-page status-publish hentry">
+						<div class="prose"></p>
+<h2>My name is Gorm Taube.</h2>
+<p>I’m a graphic designer at Volvo Cars by day, and pretty much everything else the rest of the time. Rider, builder, photographer. Based on the west coast of Sweden.</p>
+<p>Most of what I do started because I needed something that didn’t exist, or wanted to go somewhere just to see what was there. The NX650 I’ve been riding and rebuilding since 2015 is probably the clearest example of that. It’s never finished, never clean, and that’s the point. The parts I couldn’t find worth buying became Gorm Moto. The trips I wanted to document became the photography. It’s all the same thing.</p>
+<p>This site is where it lives. The bikes, the builds, the work I do with brands, and the <a href="http://shop.gormtaube.com">shop</a> if you’re after NX650 parts.</p>
+<h5>Get in touch</h5>
+<p>The best way to reach me is on Instagram. I check my DMs and that’s where most conversations start.</p>
+<p><a href="http://instagram.com/gorm_moto">@gorm_moto</a> on Instagram</p>
+<p>For everything else: gorm [at] gormtaube.com</p>
+
+</div>
+	</article>
+	</template>
+<template id="p-akin-japan" data-vars="--h:41;--c:0.026" data-hero="1" data-title="Akin: Japan &#8211; Gorm Taube">
+	<article class="story post-32 post type-post status-publish format-standard has-post-thumbnail hentry category-work">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/AkinJapan_Hero.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Akin: Japan</h1>
+				<p class="note">2026</p>			</div>
+		</header>
+		<div class="prose"><p>In collaboration with Akin Moto, BMW Motorrad, Quad Lock, and Pinlock, we set out for Japan, our third adventure together. We shot Tokyo at night, weaving through the C1 and C2 loops past the Rainbow Bridge as the city lit up around us. Then we left the skyline behind, circling Mt Fuji through Hakone.</p>
+<figure class="plate"><img data-full="img/AkinJapan_05.jpg" style="--h:86;--c:0.022" decoding="async" class="alignnone size-full wp-image-16" src="img/AkinJapan_05.jpg" alt="" width="1464" height="823" sizes="100vw" /></figure><figure class="plate"><img data-full="img/AkinJapan_12.jpg" style="--h:50;--c:0.012" decoding="async" class="alignnone size-full wp-image-17" src="img/AkinJapan_12.jpg" alt="" width="1464" height="823" sizes="100vw" /></figure>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next project</p>
+		<article class="tile tile-wide" style="--h:193;--c:0.014" data-ground><a href="#fuel-motorcycles"><div class="tile-photo"><img width="1464" height="823" src="img/Fuel_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Fuel Motorcycles</h2><p class="note">2025</p></div></a></article>	</nav>
+		</template>
+<template id="p-akin-moto-x-gorm-taube-the-gorm-moto-glove" data-vars="--h:137;--c:0.012" data-hero="1" data-title="Akin Moto x Gorm Taube – The Gorm Moto Glove &#8211; Gorm Taube">
+	<article class="story post-31 post type-post status-publish format-standard has-post-thumbnail hentry category-work">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/AG_Gloves_Hero.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Akin Moto x Gorm Taube – The Gorm Moto Glove</h1>
+				<p class="note">2026</p>			</div>
+		</header>
+		<div class="prose"><p>After the Anorak, it made sense to keep going. Akin Moto and I built this glove as the natural extension of that piece, something to pair with it and round out the kit for whatever the ride throws at you. Together they’re the combo I reach for now, shell on top, glove on the hands.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next project</p>
+		<article class="tile tile-wide" style="--h:41;--c:0.026" data-ground><a href="#akin-japan"><div class="tile-photo"><img width="1464" height="823" src="img/AkinJapan_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Japan</h2><p class="note">2026</p></div></a></article>	</nav>
+		</template>
+<template id="p-akin-sardinia" data-vars="--h:64;--c:0.019" data-hero="1" data-title="Akin: Sardinia &#8211; Gorm Taube">
+	<article class="story post-35 post type-post status-publish format-standard has-post-thumbnail hentry category-work">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/AkinSardinia_Hero.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Akin: Sardinia</h1>
+				<p class="note">2025</p>			</div>
+		</header>
+		<div class="prose"><p>When I was invited to join a trip around Sardinia to document the journey, it was an easy “YES!” In collaboration with Akin Moto, Triumph Motorcycles, and Quad Lock, we explored Sardinia’s incredible roads and scenery. From sunrise to sunset, we rode through breathtaking landscapes.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next project</p>
+		<article class="tile tile-wide" style="--h:137;--c:0.012" data-ground><a href="#akin-moto-x-gorm-taube-the-gorm-moto-glove"><div class="tile-photo"><img width="1464" height="823" src="img/AG_Gloves_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin Moto x Gorm Taube – The Gorm Moto Glove</h2><p class="note">2026</p></div></a></article>	</nav>
+		</template>
+<template id="p-akin-tasmania" data-vars="--h:65;--c:0.019" data-hero="1" data-title="Akin: Tasmania &#8211; Gorm Taube">
+	<article class="story post-33 post type-post status-publish format-standard has-post-thumbnail hentry category-work">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/AkinTasmania_Hero.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Akin: Tasmania</h1>
+				<p class="note">2025</p>			</div>
+		</header>
+		<div class="prose"><p>In collaboration with Akin Moto, BMW Motorcycles, and Quad Lock, we explored Tasmania’s incredible roads and scenery, making this the second adventure. Tasmania was raw, remote, and everything we hoped for. Long days on the bike took us through ancient rainforests, alpine plateaus, and windswept coastlines.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next project</p>
+		<article class="tile tile-wide" style="--h:64;--c:0.019" data-ground><a href="#akin-sardinia"><div class="tile-photo"><img width="1464" height="823" src="img/AkinSardinia_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Sardinia</h2><p class="note">2025</p></div></a></article>	</nav>
+		</template>
+<template id="p-bikes" data-vars="--h:61;--c:0.019" data-hero="0" data-title="Bikes &#8211; Gorm Taube">
+<header class="page-head">
+	<h1>Bikes</h1>
+	<div class="intro"><p>Got questions, or just want to geek out about bikes and build projects? <a href="http://instagram.com/gorm_moto">Send me a message</a>, I&#8217;m always up for a chat.</p></div></header>
+	<div class="tiles">
+		<article class="tile tile-wide" style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" decoding="async" /></div><div class="tile-text"><h2>Honda NX650-R</h2></div></a></article><article class="tile " style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Honda Dominator</h2></div></a></article><article class="tile " style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Ducati Scrambler</h2></div></a></article><article class="tile tile-wide" style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Yamaha XT500</h2></div></a></article>	</div>
+</template>
+<template id="p-chasing-the-right-tail-light" data-vars="--h:30;--c:0.03" data-hero="1" data-title="Chasing the Right Tail Light &#8211; Gorm Taube">
+	<article class="story post-37 post type-post status-publish format-standard has-post-thumbnail hentry category-nx650-r">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/TailLight.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Chasing the Right Tail Light</h1>
+				<p class="note">Part 11, 13 August 2026</p>			</div>
+		</header>
+		<div class="prose"><p>My rule for lighting on a bike: it either earns its place in the design, like a big rally light, or it disappears, like a motogadget pin or a mo.blaze ten. Tiny to the point of invisible, until you flip the switch. Tail lights break that rule a bit.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next part</p>
+		<article class="tile tile-wide" style="--h:76;--c:0.02" data-ground><a href="#color-between-the-lines"><div class="tile-photo"><img width="1464" height="823" src="img/TankLines.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Color between the lines</h2><p class="note">Part 12, 19 August 2026</p></div></a></article>	</nav>
+		</template>
+<template id="p-color-between-the-lines" data-vars="--h:76;--c:0.02" data-hero="1" data-title="Color between the lines &#8211; Gorm Taube">
+	<article class="story post-36 post type-post status-publish format-standard has-post-thumbnail hentry category-nx650-r">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/TankLines.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Color between the lines</h1>
+				<p class="note">Part 12, 19 August 2026</p>			</div>
+		</header>
+		<div class="prose"><p>I’ve started laying down the lines I want the bodywork on the new build to follow. Nothing is built yet. This is all Photoshop, pure pixel pushing on top of a photo of the bike, a first attempt at deciding where things should sit. Proportions and lines are what make or break these bikes.</p>
+</div>
+	</article>
+		<p class="caught-up">That is where the build is right now. <a href="#nx650-r-build-series">See the whole build</a></p>
+		</template>
+<template id="p-ducati-scrambler" data-vars="--h:175;--c:0.01" data-hero="1" data-title="Ducati Scrambler &#8211; Gorm Taube">
+	<article class="story post-42 post type-post status-publish format-standard has-post-thumbnail hentry category-bikes">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Ducati Scrambler</h1>
+							</div>
+		</header>
+		<div class="prose"><h6>Full Throttle<br />
+2016</h6>
+<p>The Scrambler was bought in California as my daily commuter and adventure machine during our stay in the states. When time came to move back I just couldn’t get my self to sell it and it got shipped over and imported to Sweden.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next bike</p>
+		<article class="tile tile-wide" style="--h:84;--c:0.023" data-ground><a href="#yamaha-xt500"><div class="tile-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Yamaha XT500</h2></div></a></article>	</nav>
+		</template>
+<template id="p-fuel-motorcycles" data-vars="--h:193;--c:0.014" data-hero="1" data-title="Fuel Motorcycles &#8211; Gorm Taube">
+	<article class="story post-34 post type-post status-publish format-standard has-post-thumbnail hentry category-work">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/Fuel_Hero.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Fuel Motorcycles</h1>
+				<p class="note">2025</p>			</div>
+		</header>
+		<div class="prose"><p>Creating launch visuals for Fuel Motorcycles’ rain gear meant embracing the elements head-on. Shot on stormy beaches and slick, rain-soaked roads, this project was all about capturing gear in its natural habitat, doing what it’s made for.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next project</p>
+		<article class="tile tile-wide" style="--h:65;--c:0.019" data-ground><a href="#akin-tasmania"><div class="tile-photo"><img width="1464" height="823" src="img/AkinTasmania_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Tasmania</h2><p class="note">2025</p></div></a></article>	</nav>
+		</template>
+<template id="p-honda-dominator" data-vars="--h:71;--c:0.022" data-hero="1" data-title="Honda Dominator &#8211; Gorm Taube">
+	<article class="story post-41 post type-post status-publish format-standard has-post-thumbnail hentry category-bikes">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Honda Dominator</h1>
+							</div>
+		</header>
+		<div class="prose"><h6>NX650 RD08<br />
+2001</h6>
+<p>This bike was bought back in 2015 as a commuter and a no-modifications bike to run along side my then project bike a 1979 SR500. The project never got finished and lets say the NX didn’t really stay un-modified.. I always been drawn to heavy duty looking machines and the motocross world.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next bike</p>
+		<article class="tile tile-wide" style="--h:175;--c:0.01" data-ground><a href="#ducati-scrambler"><div class="tile-photo"><img width="1464" height="823" src="img/SCR800.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Ducati Scrambler</h2></div></a></article>	</nav>
+		</template>
+<template id="p-honda-nx650-r" data-vars="--h:61;--c:0.019" data-hero="1" data-title="Honda NX650-R &#8211; Gorm Taube">
+	<article class="story post-40 post type-post status-publish format-standard has-post-thumbnail hentry category-bikes">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Honda NX650-R</h1>
+							</div>
+		</header>
+		<div class="prose"><h6>NX650 RD04<br />
+1994</h6>
+<p>Bike build in-progress.. more to come..</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next bike</p>
+		<article class="tile tile-wide" style="--h:71;--c:0.022" data-ground><a href="#honda-dominator"><div class="tile-photo"><img width="1464" height="823" src="img/NX650_26.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Honda Dominator</h2></div></a></article>	</nav>
+		</template>
+<template id="p-nx650-r-build-series" data-vars="--h:76;--c:0.02" data-hero="0" data-title="NX650-R Build Series &#8211; Gorm Taube">
+<header class="page-head">
+	<h1>NX650-R Build Series</h1>
+	<div class="intro"><p>New bike build in progress. I document each step and see where it takes me.</p></div></header>
+	<div class="log">
+		<article class="tile " style="--h:76;--c:0.02" data-ground><a href="#color-between-the-lines"><div class="tile-photo"><img width="1464" height="823" src="img/TankLines.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 60vw" loading="eager" decoding="async" /></div><div class="tile-text"><h2>Color between the lines</h2><p class="note">Part 12, 19 August 2026</p><p class="lead">I’ve started laying down the lines I want the bodywork on the new build to follow. Nothing is built yet. This is all Photoshop, pure pixel pushing on top of a photo of the&hellip;</p></div></a></article><article class="tile " style="--h:30;--c:0.03" data-ground><a href="#chasing-the-right-tail-light"><div class="tile-photo"><img width="1464" height="823" src="img/TailLight.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 60vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Chasing the Right Tail Light</h2><p class="note">Part 11, 13 August 2026</p><p class="lead">My rule for lighting on a bike: it either earns its place in the design, like a big rally light, or it disappears, like a motogadget pin or a mo.blaze ten. Tiny to the&hellip;</p></div></a></article><article class="tile " style="--h:74;--c:0.03" data-ground><a href="#rear-end-coming-together-and-a-tank-that-didnt-make-it"><div class="tile-photo"><img width="1464" height="823" src="img/RearEnd.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 60vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Rear End Coming Together (and a Tank That Didn’t Make It)</h2><p class="note">Part 10, 9 August 2026</p><p class="lead">It has been quieter here than I would like, but the build has kept moving. Two things happened since the last update: the frame finally got scanned, and the tank I had been working&hellip;</p></div></a></article><article class="tile " style="--h:76;--c:0.017" data-ground><a href="#stance-dialed-in"><div class="tile-photo"><img width="1464" height="823" src="img/Post_008.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 60vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Stance Dialed In</h2><p class="note">Part 8, 10 October 2025</p><p class="lead">The pace on this build has been slower than I originally planned, but this stage finally feels like a turning point. Getting the wheels on changes everything. It is the moment where the bike&hellip;</p></div></a></article>	</div>
+</template>
+<template id="p-portfolio" data-vars="--h:137;--c:0.012" data-hero="0" data-title="Work &#8211; Gorm Taube">
+<header class="page-head">
+	<h1>Work</h1>
+	<div class="intro"><p>I work with a small group of brands, and I&#8217;m open to new ones. These are projects from the past few years.</p>
+<p>If you have something in mind, <a href="http://instagram.com/gorm_moto">send me a message</a>.</p></div></header>
+	<div class="tiles">
+		<article class="tile tile-wide" style="--h:137;--c:0.012" data-ground><a href="#akin-moto-x-gorm-taube-the-gorm-moto-glove"><div class="tile-photo"><img width="1464" height="823" src="img/AG_Gloves_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="eager" decoding="async" /></div><div class="tile-text"><h2>Akin Moto x Gorm Taube – The Gorm Moto Glove</h2><p class="note">2026</p></div></a></article><article class="tile " style="--h:41;--c:0.026" data-ground><a href="#akin-japan"><div class="tile-photo"><img width="1464" height="823" src="img/AkinJapan_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Japan</h2><p class="note">2026</p></div></a></article><article class="tile " style="--h:193;--c:0.014" data-ground><a href="#fuel-motorcycles"><div class="tile-photo"><img width="1464" height="823" src="img/Fuel_Hero.jpg" class="attachment-full size-full" alt="" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Fuel Motorcycles</h2><p class="note">2025</p></div></a></article><article class="tile tile-wide" style="--h:65;--c:0.019" data-ground><a href="#akin-tasmania"><div class="tile-photo"><img width="1464" height="823" src="img/AkinTasmania_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Tasmania</h2><p class="note">2025</p></div></a></article><article class="tile tile-wide" style="--h:64;--c:0.019" data-ground><a href="#akin-sardinia"><div class="tile-photo"><img width="1464" height="823" src="img/AkinSardinia_Hero.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Akin: Sardinia</h2><p class="note">2025</p></div></a></article>	</div>
+</template>
+<template id="p-rear-end-coming-together-and-a-tank-that-didnt-make-it" data-vars="--h:74;--c:0.03" data-hero="1" data-title="Rear End Coming Together (and a Tank That Didn’t Make It) &#8211; Gorm Taube">
+	<article class="story post-38 post type-post status-publish format-standard has-post-thumbnail hentry category-nx650-r">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/RearEnd.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Rear End Coming Together (and a Tank That Didn’t Make It)</h1>
+				<p class="note">Part 10, 9 August 2026</p>			</div>
+		</header>
+		<div class="prose"><p>It has been quieter here than I would like, but the build has kept moving. Two things happened since the last update: the frame finally got scanned, and the tank I had been working on turned out to be a dead end.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next part</p>
+		<article class="tile tile-wide" style="--h:30;--c:0.03" data-ground><a href="#chasing-the-right-tail-light"><div class="tile-photo"><img width="1464" height="823" src="img/TailLight.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Chasing the Right Tail Light</h2><p class="note">Part 11, 13 August 2026</p></div></a></article>	</nav>
+		</template>
+<template id="p-stance-dialed-in" data-vars="--h:76;--c:0.017" data-hero="1" data-title="Stance Dialed In &#8211; Gorm Taube">
+	<article class="story post-39 post type-post status-publish format-standard has-post-thumbnail hentry category-nx650-r">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/Post_008.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Stance Dialed In</h1>
+				<p class="note">Part 8, 10 October 2025</p>			</div>
+		</header>
+		<div class="prose"><p>The pace on this build has been slower than I originally planned, but this stage finally feels like a turning point. Getting the wheels on changes everything. It is the moment where the bike stops feeling like a pile of parts and starts looking like a machine again.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next part</p>
+		<article class="tile tile-wide" style="--h:74;--c:0.03" data-ground><a href="#rear-end-coming-together-and-a-tank-that-didnt-make-it"><div class="tile-photo"><img width="1464" height="823" src="img/RearEnd.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Rear End Coming Together (and a Tank That Didn’t Make It)</h2><p class="note">Part 10, 9 August 2026</p></div></a></article>	</nav>
+		</template>
+<template id="p-yamaha-xt500" data-vars="--h:84;--c:0.023" data-hero="1" data-title="Yamaha XT500 &#8211; Gorm Taube">
+	<article class="story post-43 post type-post status-publish format-standard has-post-thumbnail hentry category-bikes">
+		<header class="story-head">
+						<div class="story-photo"><img width="1464" height="823" src="img/XT500.jpg" class="attachment-full size-full wp-post-image" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+						<div class="story-title">
+				<h1>Yamaha XT500</h1>
+							</div>
+		</header>
+		<div class="prose"><h6>XT500<br />
+1981</h6>
+<p>There’s something about a single-cylinder, simple bike. The SR/XT/TT have such a good base and proportions and have proven to last over and over. I have a SR500 hiding in the back that was ment to get an offroad/tracker makeover but it’s been a slow process.</p>
+</div>
+	</article>
+		<nav class="next" aria-label="Next">
+		<p class="next-label">Next bike</p>
+		<article class="tile tile-wide" style="--h:61;--c:0.019" data-ground><a href="#honda-nx650-r"><div class="tile-photo"><img width="1464" height="823" src="img/NX650R.jpg" class="attachment-full size-full" alt="" sizes="100vw" loading="lazy" decoding="async" /></div><div class="tile-text"><h2>Honda NX650-R</h2></div></a></article>	</nav>
+		</template>
+
+<script>window.gmText = {"close": "Close", "prev": "Previous photo", "next": "Next photo", "viewer": "Photo viewer", "open": "Open photo"};</script>
+<script src="theme.js"></script>
+<script>
+{
+	const root = document.documentElement, main = document.getElementById('main'), seen = {};
+	let here = 'home', clicked = false;
+	const name = () => (document.getElementById('p-' + location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+	const mark = () => document.querySelectorAll('.menu li, .sheet-menu li').forEach(li => li.classList.toggle('current-menu-item', li.firstElementChild.getAttribute('href') === '#' + here));
+	const put = () => {
+		const t = document.getElementById('p-' + here);
+		main.replaceChildren(t.content.cloneNode(true));
+		t.dataset.vars.split(';').forEach(v => { const [k, x] = v.split(':'); if (k) root.style.setProperty(k, x); });
+		document.body.classList.toggle('has-hero', t.dataset.hero === '1');
+		scrollTo({ top: clicked ? 0 : seen[here] || 0, behavior: 'instant' });
+		clicked = false;
+		gmPage(); mark();
+	};
+	const go = () => {
+		const next = name();
+		if (next === here) return;
+		here = next;
+		document.querySelector('[data-menu]').close();
+		if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(put); else put();
+	};
+	document.addEventListener('click', e => {
+		const a = e.target.closest('a[href^="#"]');
+		if (!a) return;
+		seen[here] = scrollY; clicked = true;
+		if (a.getAttribute('href') === '#' + here) { clicked = false; document.querySelector('[data-menu]').close(); scrollTo(0, 0); }
+	});
+	addEventListener('hashchange', go);
+	document.querySelectorAll('.try input').forEach(i => i.addEventListener('change', () => {
+		if (i.name === 'g') root.className = 'js ground-' + i.value; else root.toggleAttribute('data-neutral', !!i.value);
+	}));
+	mark(); go();
+}
+</script>
+</body>
+</html>
