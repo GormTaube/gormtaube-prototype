@@ -347,7 +347,7 @@
 	function show(i) {
 		now = i;
 		fill(i); fill(i + 1); fill(i - 1);
-		count.textContent = (i + 1) + ' / ' + items.length;
+		count.textContent = '[' + (i + 1) + '/' + items.length + ']';
 		var el = items[i];
 		box.style.setProperty('--h', el.style.getPropertyValue('--h') || 230);
 		box.style.setProperty('--c', el.style.getPropertyValue('--c') || 0);
