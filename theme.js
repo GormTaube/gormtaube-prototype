@@ -29,6 +29,17 @@
 		});
 		if (where.textContent !== name) { where.textContent = name; }
 	}
+	/* Parallax for browsers without scroll-driven animations. */
+	if (!CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		addEventListener('scroll', function () {
+			var hero = document.querySelector('.hero-photo'), img = document.querySelector('.story-photo img');
+			if (hero && scrollY < innerHeight) { hero.style.transform = 'translateY(' + scrollY * 0.38 + 'px)'; }
+			if (img) {
+				var b = img.parentNode.getBoundingClientRect(), at = Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight + b.height)));
+				img.style.transform = 'translateY(' + (at * 13 - 6.5) + '%)';
+			}
+		}, { passive: true });
+	}
 	addEventListener('scroll', onScroll, { passive: true });
 	addEventListener('resize', onScroll);
 
