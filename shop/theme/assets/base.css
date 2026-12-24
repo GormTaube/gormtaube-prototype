@@ -626,3 +626,7 @@ s { color: var(--soft); }
 /* See theme.js: the focus square is for keyboards, not for taps. */
 [data-tap] :focus-visible { outline: none; }
 .sheet-find + .sheet-menu > li:first-child { border-top: 0; }
+
+/* Phones: the opening photo fades out of the grey behind the clock. */ @media (max-width: 860px) and (orientation: portrait) { .hero::before { height: 15rem; background: linear-gradient(#2B2D2C, rgb(43 45 44 / .82) 14%, rgb(43 45 44 / .5) 42%, rgb(43 45 44 / .18) 72%, transparent); } .bar[data-clear]::after { background: rgb(255 255 255 / .3); } }
+/* No colour fade on the header: iPhone Safari samples it for the strip behind the clock and can freeze halfway. */
+.bar { transition: none; }
