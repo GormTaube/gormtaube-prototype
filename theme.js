@@ -229,7 +229,7 @@
 
 	/* A tapped project photo grows into the top photo of the next page. */
 	document.addEventListener('click', function (e) {
-		var link = e.target.closest('.item > a, .part > a, .bike > a');
+		var link = e.target.closest('.item > a, .part > a');
 		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
 		var top = document.querySelector('.story-photo img, .spots-layer img');
 		if (top) { top.style.viewTransitionName = 'none'; }
@@ -238,7 +238,7 @@
 	});
 	addEventListener('pageshow', function (e) {
 		if (!e.persisted) { return; }
-		document.querySelectorAll('.item img, .part img, .bike img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
+		document.querySelectorAll('.item img, .part img, .story-photo img').forEach(function (i) { i.style.viewTransitionName = ''; });
 	});
 
 	/* Viewer */

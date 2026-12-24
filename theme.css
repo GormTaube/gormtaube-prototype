@@ -26,7 +26,7 @@ html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 .8125rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
-h1, h2, h3, .go, .bar, .sheet, .sort, .spots-tabs, .spots-steps, .viewer-count, .note, .part-no, .part-date, .tag, .bike-text p, .part-name, .next-label, .caught-up, .prose :is(h2, h3, h4, h5, h6), .foot-end { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+h1, h2, h3, .go, .bar, .sheet, .sort, .spots-tabs, .spots-steps, .viewer-count, .note, .part-no, .part-date, .tag, .part-name, .next-label, .caught-up, .prose :is(h2, h3, h4, h5, h6), .foot-end { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
 /* The big title and the two small lines beside it. The two lines are exactly as tall as the capitals. */
 .big { font: 800 var(--b)/1 var(--sans); font-stretch: 108%; letter-spacing: -.01em; text-box: trim-both cap alphabetic; }
 .tag { font-size: var(--s); line-height: calc(var(--b) * .686 - var(--s) * .7); text-box: trim-both cap alphabetic; }
@@ -43,7 +43,7 @@ h1:not(.big), h2:not(.big), h3:not(.big) { font-size: var(--s); }
 .skip:focus { left: 1rem; top: 1rem; background: var(--fg); color: var(--bg); padding: .75rem 1rem; }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.bar, .hero, .sec-head, .bike a, .item-text, .part a, .compare, .page-head, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
+.bar, .hero, .sec-head, .item-text, .part a, .compare, .page-head, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
 
 /* Bar */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--edge) 0; background: var(--bg); }
@@ -115,10 +115,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .item-text { padding: .5rem 0 3rem; }
 .item-text .big { grid-column: 1 / span 8; }
 .item-text .tag { grid-column: 9 / -1; }
-.bike-text p { color: var(--soft); }
 .who { font-size: var(--s); line-height: 1.5; }
 .item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-:is(.item, .bike) a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.item a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .item + .jobs { margin-top: 5rem; }
 .jobs .part-date { grid-column: 1; }
 .jobs :is(h2, h3) { grid-column: 2 / span 9; grid-row: 1; display: grid; grid-template-columns: subgrid; }
@@ -127,15 +126,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .jobs :is(h2, h3) { text-wrap: wrap; }
 .jobs img { aspect-ratio: 16 / 9; }
 
-/* Bikes: one row each, all the same. */
-.bikes { list-style: none; margin: 0; padding: 0; }
-.bike { border-top: 1px solid var(--line); }
-.bike:last-child a { padding-bottom: 0; }
-.bike:first-child { border-color: var(--fg); }
-.bike a { padding: .75rem 0 4rem; text-decoration: none; }
-.bike-text { grid-column: 1 / span 6; }
-.bike :is(h2, h3) { font-size: var(--s); line-height: 1.5; }
-.bike img { grid-column: 7 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+/* Bikes: the same rows, with the name first. */
+.rows .part:first-child { border-color: var(--fg); }
+.rows :is(h2, h3) { grid-column: 1 / span 4; display: block; }
+.rows .part-date { grid-column: 5 / span 6; grid-row: 1; }
 
 /* Build parts */
 .parts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -289,12 +283,9 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.mod-full .photo, .photo.full { aspect-ratio: 20 / 13; }
 	.photo.odd { grid-column: 1 / -1; aspect-ratio: 1; }
 	.item img { aspect-ratio: 3 / 2; }
-	.bike a { row-gap: 1rem; padding-bottom: 3rem; }
 	.part a { padding-bottom: 1.25rem; }
 	.item-text { padding: .25rem 0 1.5rem; }
 	.item-text .big, .item-text .tag { grid-column: 1 / -1; }
-	.bike:last-child a { padding-bottom: 0; }
-	.bike-text, .bike img { grid-column: 1 / -1; }
 	.item + .jobs { margin-top: 3rem; }
 	.part-date { grid-column: 2 / span 2; grid-row: 2; }
 	.part-text { grid-column: 2 / span 2; grid-row: 1; padding-right: .5rem; }
@@ -302,8 +293,8 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.part a { grid-template-rows: auto 1fr; }
 	.part :is(h2, h3) { line-height: 1.35; }
 	.part-no { line-height: 1.35; }
-	.jobs :is(h2, h3) { display: block; grid-column: 1 / span 2; grid-row: 1; }
-	.jobs .part-date { grid-column: 1 / span 2; grid-row: 2; align-self: end; }
+	:is(.jobs, .rows) :is(h2, h3) { display: block; grid-column: 1 / span 2; grid-row: 1; }
+	:is(.jobs, .rows) .part-date { grid-column: 1 / span 2; grid-row: 2; align-self: end; }
 	.jobs .part img { grid-column: 3 / -1; aspect-ratio: 16 / 9; }
 	.parts-full .part a { padding-bottom: 3rem; row-gap: 1rem; grid-template-rows: none; }
 	.parts-full .part-no { grid-row: 1; grid-column: 1; }
