@@ -43,7 +43,7 @@ h1:not(.big), h2:not(.big), h3:not(.big) { font-size: var(--s); }
 .skip:focus { left: 1rem; top: 1rem; background: var(--fg); color: var(--bg); padding: .75rem 1rem; }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.bar, .hero, .sec-head, .item-text, .part a, .compare, .page-head, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
+.bar, .hero, .sec-head, .item-text, .part a, .compare, .page-head, .spec summary, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
 
 /* Bar */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--edge) 0; background: var(--bg); }
@@ -213,6 +213,23 @@ main:not(:has(.hero)) { min-height: 70svh; }
 .foot-end { padding: 1.25rem var(--edge) max(1.25rem, env(safe-area-inset-bottom)); line-height: 1.5; }
 .foot-end p { grid-column: span 4; }
 
+/* Parts of a bike */
+.spec { margin: 5rem var(--edge) 0; }
+.spec > h2 { padding-bottom: 1rem; }
+.spec details { border-top: 1px solid var(--line); }
+.spec > h2 + details { border-color: var(--fg); }
+.spec details:last-child { border-bottom: 1px solid var(--line); }
+.spec summary { align-items: center; min-height: 2.75rem; list-style: none; cursor: pointer; font: 500 var(--s)/1.5 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+.spec summary::-webkit-details-marker { display: none; }
+.spec summary > :first-child { grid-column: 1 / span 4; }
+.spec-n { grid-column: 5; color: var(--tap); }
+.spec summary::after { content: "+"; grid-column: -2; justify-self: end; font-size: 1rem; }
+.spec [open] summary::after { content: "\2212"; }
+.spec summary:hover > :first-child { text-decoration: underline; text-underline-offset: .25em; }
+.spec ul { list-style: none; margin: 0; padding: .5rem 0 2rem calc((100% - 11 * var(--g)) / 12 * 4 + 4 * var(--g)); columns: 2; column-gap: var(--g); }
+.spec li { break-inside: avoid; padding: .4rem 0; line-height: 1.4; }
+.spec li > * { display: block; width: fit-content; }
+
 /* Segments of a bike */
 .spots-tabs { display: flex; gap: 2rem; overflow-x: auto; scrollbar-width: none; padding: .5rem var(--edge) 0; }
 .spots-tabs::-webkit-scrollbar { display: none; }
@@ -313,6 +330,7 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.page-head h1, .intro, .sort, .story-title h1, .story-title .tag { grid-column: 1 / -1; }
 	.story-title { padding-top: calc(var(--bar) + 4rem); row-gap: 1rem; }
 	.story-photo img { aspect-ratio: 4 / 5; }
+	.category-bikes .story-photo img { aspect-ratio: 16 / 9; }
 	.prose { --in: 0px; padding-top: 3rem; }
 	.prose > :not(.plate) + .plate, .prose > .plate + :not(.plate) { margin-top: 5rem; }
 	.plain .prose:first-child { padding-top: calc(var(--bar) + 4rem); }
@@ -322,6 +340,10 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.shop { margin-top: 6rem; row-gap: 1rem; }
 	.shop > * , .shop h2, .shop p, .shop .go { grid-column: 1 / -1; }
 	.foot-end p { grid-column: 1 / -1; }
+	.spec { margin-top: 3rem; }
+	.spec summary > :first-child { grid-column: 1 / span 2; }
+	.spec-n { grid-column: 3; }
+	.spec ul { columns: 1; padding-left: 0; }
 	.spots-stage { height: 80vw; }
 	.spots-layer { min-width: 0; margin-left: calc(80vw * var(--r) * -.478); }
 	.spots-seg ul { columns: 1; }
