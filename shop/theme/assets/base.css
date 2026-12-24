@@ -535,7 +535,7 @@ main:not(:has(.hero)) { min-height: 70svh; }
 .bar-nav .sub-menu { right: auto; left: 0; }
 .bar-nav .sub-menu a { padding: .6rem 0; }
 .bag { grid-column: 12 / -1; grid-row: 1; }
-.sheet-find { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.sheet-find { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
 .field { width: 100%; min-height: 3.25rem; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: inherit; font: 400 1rem/1.5 var(--sans); padding: .75rem 0; text-transform: none; letter-spacing: 0; }
 .field:focus { outline: none; border-color: var(--fg); }
 .field::placeholder { color: var(--soft); opacity: 1; }
@@ -622,3 +622,7 @@ s { color: var(--soft); }
 	.jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
 }
 @media (min-width: 861px) { .menu-open { display: none; } }
+
+/* See theme.js: the focus square is for keyboards, not for taps. */
+[data-tap] :focus-visible { outline: none; }
+.sheet-find + .sheet-menu > li:first-child { border-top: 0; }

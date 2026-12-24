@@ -11,6 +11,10 @@
 	addEventListener('resize', clear);
 	clear();
 
+	/* After a tap or a click, the square around what has focus is left out. It comes back when someone moves with the keyboard. */
+	addEventListener('pointerdown', function () { document.documentElement.setAttribute('data-tap', ''); }, true);
+	addEventListener('keydown', function (e) { if (/^(Tab|Arrow|Enter)/.test(e.key)) { document.documentElement.removeAttribute('data-tap'); } }, true);
+
 	/* Phone menu */
 	document.addEventListener('click', function (e) {
 		var d = $('#menu'), open = e.target.closest('[data-menu-open]'), shut = e.target.closest('[data-menu-close]');
