@@ -43,7 +43,7 @@ h1:not(.big), h2:not(.big), h3:not(.big) { font-size: var(--s); }
 .skip:focus { left: 1rem; top: 1rem; background: var(--fg); color: var(--bg); padding: .75rem 1rem; }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.bar, .hero, .sec-head, .item-text, .part a, .compare, .page-head, .spec summary, .story-title, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
+.bar, .hero, .sec-head, .item-text, .part a, .compare, .page-head, .spec summary, .story-title, .hello, .contact, .shop, .foot-end { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); }
 
 /* Bar */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--edge) 0; background: var(--bg); }
@@ -90,7 +90,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Sections */
 .sec { padding: 0 var(--edge); margin-top: 9rem; }
-.hero + script + .sec { margin-top: 6rem; }
+.hello + .sec { margin-top: 6rem; }
 .sec-head { align-items: center; padding-bottom: 1rem; }
 .sec-head h2 { grid-column: 1 / span 4; font-size: var(--s); line-height: 1.5; }
 .go { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; text-decoration: none; }
@@ -204,8 +204,33 @@ main:not(:has(.hero)) { min-height: 70svh; }
 .pagination { padding: 4rem var(--edge) 0; }
 .pagination .nav-links { display: flex; gap: 1.25rem; }
 
+/* Who I am and who I work with */
+.hello { padding: 6rem var(--edge) 0; row-gap: 4rem; }
+.hello-text, .contact p { grid-column: 5 / -1; max-width: 20em; font-size: var(--b); line-height: 1.15; letter-spacing: -.02em; text-wrap: pretty; }
+.hello h2, .contact h2 { grid-column: 1 / span 4; }
+.hello h2 { padding-top: .5rem; }
+.hello ul { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: subgrid; font: 500 var(--s)/1.5 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+.hello li { grid-column: span 4; padding: .5rem 0; border-top: 1px solid var(--line); }
+
+/* Short facts beside the story */
+.facts { margin: 0; font-size: var(--s); line-height: 1.5; font-family: var(--mono); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.facts div { padding: .5rem 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--soft); }
+.facts dd { margin: 0; }
+@media (min-width: 861px) {
+	.facts { float: left; width: calc((100vw - 2 * var(--edge) - 11 * var(--g)) / 12 * 3 + 2 * var(--g)); margin: 5rem 0 5rem var(--edge); }
+	.prose .plate { clear: both; }
+}
+
+/* Contact */
+.contact { margin-top: 9rem; padding: 1rem var(--edge) 0; row-gap: 5rem; scroll-margin-top: var(--bar); }
+.contact::before { content: ""; grid-column: 1 / -1; height: 1px; margin-bottom: -4.25rem; background: var(--fg); }
+.ways { grid-column: 5 / -1; }
+.ways .go { border-top: 1px solid var(--line); padding: .75rem 0; color: var(--tap); font-size: 1.25rem; text-transform: none; }
+.ways .icon { width: 1.75rem; height: 1.75rem; }
+
 /* Foot */
-.shop { margin-top: 9rem; padding: 1rem var(--edge) 1.25rem; min-height: 26rem; align-content: space-between; background: var(--acc); color: #1F2120; }
+.shop { margin-top: 5rem; padding: 1rem var(--edge) 1.25rem; min-height: 26rem; align-content: space-between; background: var(--acc); color: #1F2120; }
 .shop h2 { grid-column: 1 / span 4; font-size: var(--s); line-height: 1.5; }
 .shop p { grid-column: 5 / -1; max-width: 17em; font-size: var(--b); line-height: 1.15; letter-spacing: -.02em; }
 .shop .go { grid-column: 5 / -1; border-top: 1px solid #1F2120; padding-top: .75rem; font: 800 var(--b)/1.1 var(--sans); font-stretch: 108%; letter-spacing: -.01em; }
@@ -337,7 +362,15 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.next, .caught-up { padding-top: 5rem; }
 	.shop .go { font-size: 1.75rem; }
 	.shop p { font-size: 1.75rem; }
-	.shop { margin-top: 6rem; row-gap: 1rem; }
+	.hello { padding-top: 4rem; row-gap: 2.5rem; }
+	.hello-text, .hello h2, .hello ul, .contact h2, .contact p, .ways { grid-column: 1 / -1; }
+	.hello-text, .contact p { font-size: 1.75rem; }
+	.hello h2 { margin-bottom: -1.75rem; }
+	.hello li { grid-column: span 2; }
+	.facts { margin: 2rem var(--edge) 0; }
+	.contact { margin-top: 6rem; row-gap: 2.5rem; }
+	.contact::before { margin-bottom: -1.75rem; }
+	.shop { margin-top: 4rem; row-gap: 1rem; }
 	.shop > * , .shop h2, .shop p, .shop .go { grid-column: 1 / -1; }
 	.foot-end p { grid-column: 1 / -1; }
 	.spec { margin-top: 3rem; }

@@ -43,6 +43,24 @@
 	addEventListener('scroll', onScroll, { passive: true });
 	addEventListener('resize', onScroll);
 
+	/* Email as a link, and a link to #contact scrolls to it on the page you are on. */
+	document.querySelectorAll('[data-mail]').forEach(function (el) {
+		var a = document.createElement('a'), t = el.dataset.mail + '@' + el.dataset.at;
+		a.className = el.className;
+		a.href = 'mailto:' + t;
+		a.innerHTML = '<span></span><svg class="icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M33.9999 7.41406L7.70696 33.7071C7.31645 34.0976 6.68342 34.0975 6.29289 33.7071C5.90237 33.3165 5.90237 32.6835 6.29289 32.293L30.5859 8H16.9999C16.4476 8 15.9999 7.55229 15.9999 7C15.9999 6.44772 16.4476 6 16.9999 6H33.9999V7.41406ZM33.9999 23C33.9999 23.5523 33.5522 24 32.9999 24C32.4476 24 31.9999 23.5523 31.9999 23V12.2422L33.9999 10.2422V23Z"/></svg>';
+		a.firstChild.textContent = t;
+		el.replaceWith(a);
+	});
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest('a[href$="#contact"]');
+		if (!a) { return; }
+		e.preventDefault();
+		e.stopPropagation();
+		document.querySelector('[data-menu]').close();
+		document.getElementById('contact').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+	}, true);
+
 	/* Phone menu */
 	var menu = document.querySelector('[data-menu]');
 	document.querySelector('[data-menu-open]').addEventListener('click', function () { menu.showModal(); });
