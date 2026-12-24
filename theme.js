@@ -76,7 +76,7 @@
 		function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
 		function wide(el) { return +el.style.getPropertyValue('--r') >= 1.15; }
 		var top = [], slots = [];
-		document.querySelectorAll('.sec .photo').forEach(function (el) { (el.closest('[data-mix]') ? slots : top).push(el); });
+		document.querySelectorAll('[data-wall] .photo').forEach(function (el, i, l) { (i >= l.length - (+pool.dataset.pool || 0) ? slots : top).push(el); });
 		var all = slots.map(function (el) { return el.cloneNode(true); }).concat(Array.prototype.slice.call(pool.content.cloneNode(true).children));
 		all = all.filter(function (el) { return el.dataset.id !== hero.dataset.id; });
 		for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
@@ -194,27 +194,65 @@
 	}
 
 	/* Photo wall: latest first, or in order of colour with the greys last. */
-	/* Fills every row on a computer: a wide photo with an upright one, three upright, or a wide one alone across the page.
-	   Row kinds are spread evenly, and photos stay as close to their order as that allows. */
+	/* Builds the photo wall row by row. Every row is filled, and a row is never split in the same place as the one above,
+	   so four photos never meet in one point. Each kind of row lists the photos it takes and where it is split (in sixths). */
+	var small = matchMedia('(max-width: 860px)');
+	var kinds = {
+		big: [
+			{ row: ['W', 'T'], cut: [4], cost: 0 },
+			{ row: ['T', 'W'], cut: [2], cost: 0 },
+			{ row: ['T', 'T', 'T'], cut: [2, 4], cost: 0.4 },
+			{ row: ['T', 'T'], cut: [3], cost: 0.8, name: 'half' },
+			{ row: ['W'], cut: [], cost: 0.8, name: 'full' }
+		],
+		small: [
+			{ row: ['T', 'T'], cut: [3], cost: 0 },
+			{ row: ['W'], cut: [], cost: 0.2, name: 'full' },
+			{ row: ['T'], cut: [], cost: 1.2, name: 'full' }
+		]
+	};
 	function pack(wall, list) {
-		var W = list.filter(function (el) { return el.classList.contains('wide'); });
-		var T = list.filter(function (el) { return !el.classList.contains('wide'); });
-		var pairs = Math.min(W.length, T.length);
-		while (pairs > 0 && (T.length - pairs) % 3) { pairs--; }
-		var kinds = [{ n: pairs, w: 1, t: 1 }, { n: Math.floor((T.length - pairs) / 3), w: 0, t: 3 }, { n: W.length - pairs, w: 1, t: 0 }];
-		var total = kinds[0].n + kinds[1].n + kinds[2].n, flip = false;
-		kinds.forEach(function (k) { k.done = 0; });
-		for (var i = 0; i < total; i++) {
-			var k = kinds.filter(function (o) { return o.done < o.n; }).sort(function (a, b) { return (a.done + 0.5) / a.n - (b.done + 0.5) / b.n; })[0];
-			k.done++;
-			var row = W.splice(0, k.w).concat(T.splice(0, k.t));
-			row.forEach(function (el) { el.classList.toggle('full', k.w === 1 && k.t === 0); });
-			if (k.w && k.t) { if (flip) { row.reverse(); } flip = !flip; }
-			row.forEach(function (el) { wall.appendChild(el); });
+		var W = [], T = [], at = { W: [], T: [] };
+		list.forEach(function (el, i) {
+			var k = el.classList.contains('wide') ? 'W' : 'T';
+			(k === 'W' ? W : T).push(el);
+			at[k].push(i);
+		});
+		var set = small.matches ? kinds.small : kinds.big, known = {};
+		/* The cheapest way to place what is left, given the row above. */
+		function best(w, t, last) {
+			if (!w && !t) { return { cost: 0 }; }
+			var key = w + ',' + t + ',' + last;
+			if (known[key]) { return known[key]; }
+			var out = { cost: Infinity };
+			set.forEach(function (k, i) {
+				var nw = k.row.filter(function (x) { return x === 'W'; }).length, nt = k.row.length - nw;
+				if (nw > w || nt > t) { return; }
+				var cost = k.cost + ((w * 7 + t * 13 + i * 29) % 10) / 14;
+				if (last >= 0 && set[last].cut.some(function (c) { return k.cut.indexOf(c) >= 0; })) { cost += 100; }
+				if (last === i) { cost += 1; }
+				/* Stay close to the order the photos came in. */
+				var next = Math.min(w ? at.W[W.length - w] : Infinity, t ? at.T[T.length - t] : Infinity);
+				if (nw) { cost += (at.W[W.length - w] - next) * 0.12; }
+				if (nt) { cost += (at.T[T.length - t + nt - 1] - next) * 0.12; }
+				var rest = best(w - nw, t - nt, i);
+				if (cost + rest.cost < out.cost) { out = { cost: cost + rest.cost, kind: i, rest: rest }; }
+			});
+			return (known[key] = out);
 		}
-		T.concat(W).forEach(function (el) { wall.appendChild(el); });
-		var tall = wall.querySelectorAll('.tall');
-		tall.forEach(function (el, n) { el.classList.toggle('odd', n === tall.length - 1 && tall.length % 2 === 1); });
+		var w = 0, t = 0, step = best(W.length, T.length, -1);
+		while (step && step.kind !== undefined) {
+			var k = set[step.kind];
+			k.row.forEach(function (x) {
+				var el = x === 'W' ? W[w++] : T[t++];
+				el.classList.toggle('full', k.name === 'full');
+				el.classList.toggle('half', k.name === 'half');
+				wall.appendChild(el);
+			});
+			step = step.rest;
+		}
+		/* A single upright photo that no row on a computer can take. */
+		W.slice(w).concat(T.slice(t)).forEach(function (el) { el.classList.add('full'); wall.appendChild(el); });
 	}
 
 	function sorting() {
@@ -222,7 +260,11 @@
 		if (!wall || wall.dataset.ready) { return; }
 		wall.dataset.ready = '1';
 		var first = Array.prototype.slice.call(wall.children);
+		var now = first;
 		pack(wall, first);
+		function turned() { pack(wall, now); }
+		small.addEventListener('change', turned);
+		stop.push(function () { if (!wall.isConnected) { small.removeEventListener('change', turned); } });
 		function hue(el) {
 			var c = +el.style.getPropertyValue('--c'), h = +el.style.getPropertyValue('--h');
 			return (c < 0.0135 ? 1000 : 0) + (h + 345) % 360;
@@ -233,6 +275,7 @@
 				var list = first.slice();
 				if (b.dataset.sort === 'colour') { list.sort(function (x, y) { return hue(x) - hue(y); }); }
 				var near = first.filter(function (el) { var r = el.getBoundingClientRect(); return r.bottom > -300 && r.top < innerHeight + 300; });
+				now = list;
 				function change() {
 					pack(wall, list);
 					document.querySelectorAll('[data-sort]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
