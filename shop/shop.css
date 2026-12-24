@@ -108,3 +108,6 @@
 	.foot .contact { margin-top: 4rem; }
 }
 .count { display: none; } @media (max-width: 860px) { .count { display: block; padding: .5rem var(--edge) 0; color: var(--soft); } }
+.light .room { color-scheme: light; }
+/* Prototype only: room for the light and dark buttons under the title */
+.hero { padding-bottom: 5.5rem; }
