@@ -381,6 +381,20 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.spots-layer { min-width: 0; margin-left: calc(80vw * var(--r) * -.478); }
 	.spots-seg ul { columns: 1; }
 }
+/* Computers: larger labels, and list photos four columns wide. Phones are not affected. */
+@media (min-width: 861px) {
+	:root { --s: .875rem; }
+	body { font-size: .9375rem; }
+	.part img { grid-column: 9 / -1; aspect-ratio: 16 / 9; }
+	.part a { padding: .75rem 0; }
+	.part-text { grid-column: 5 / span 4; padding-right: 2rem; }
+	.jobs :is(h2, h3) { grid-column: 2 / span 7; }
+	.rows :is(h2, h3) { grid-column: 1 / span 3; }
+	.rows .intro-line { grid-column: 5 / span 4; padding-right: 2rem; }
+	.parts-full .part a { padding: .75rem 0 4rem; }
+	.hello li { grid-column: span 2; }
+}
+
 /* Parallax: the top photo moves slower than the page. theme.js does the same where the browser can't. */
 @media (prefers-reduced-motion: no-preference) {
 	.hero-photo { will-change: transform; }
