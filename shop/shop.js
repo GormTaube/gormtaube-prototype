@@ -39,7 +39,7 @@ var P = [
 var arrow = document.getElementById('arrow').innerHTML, main = document.getElementById('main'), bag = 0;
 function money(p) { return p.price ? (p.from ? 'From ' : '') + p.price.toLocaleString('en-US') + ' SEK' : 'Free'; }
 function pic(f, w, sizes, eager) {
-	return '<span class="pic' + (/^IMG-/.test(f) ? ' real' : '') + '"><img src="' + CDN + f + '&width=' + w + '" srcset="' + [400, 800, 1200, 1800].map(function (n) { return CDN + f + '&width=' + n + ' ' + n + 'w'; }).join(', ') + '" sizes="' + sizes + '" alt=""' + (eager ? '' : ' loading="lazy"') + '></span>';
+	return '<span class="pic"><img src="' + CDN + f + '&width=' + w + '" srcset="' + [400, 800, 1200, 1800].map(function (n) { return CDN + f + '&width=' + n + ' ' + n + 'w'; }).join(', ') + '" sizes="' + sizes + '" alt=""' + (eager ? '' : ' loading="lazy"') + '></span>';
 }
 function card(p) {
 	return '<li' + (p.ok ? '' : ' class="gone"') + '><a href="#/p/' + p.id + '">' + pic(p.pics[0], 800, '(max-width: 860px) 50vw, 25vw') + '<h3>' + p.name + (p.x ? ' <span class="soft">' + p.x + '</span>' : '') + '</h3><p class="meta soft">' + (p.ok ? money(p) : 'Sold out') + '</p></a></li>';
@@ -96,6 +96,10 @@ document.addEventListener('click', function (e) {
 	if (r) { room(r.dataset.room); }
 	if (a) { bag++; document.querySelector('[data-bag]').textContent = bag; a.firstChild.textContent = 'Added'; }
 });
+document.addEventListener('error', function (e) {
+	var i = e.target;
+	if (i.tagName === 'IMG' && /\/5283\/files\//.test(i.srcset)) { i.srcset = i.srcset.replace(/\/5283\/files\//g, '/5283/products/'); i.src = i.src.replace('/5283/files/', '/5283/products/'); }
+}, true);
 document.querySelector('[data-mail]').addEventListener('submit', function (e) { e.preventDefault(); });
 var saved; try { saved = localStorage.getItem('gm-room'); } catch (e) {}
 room(saved === 'dark' ? 'dark' : 'light');
