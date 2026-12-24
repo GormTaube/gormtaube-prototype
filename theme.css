@@ -128,8 +128,9 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Bikes: the same rows, with the name first. */
 .rows .part:first-child { border-color: var(--fg); }
-.rows :is(h2, h3) { grid-column: 1 / span 4; display: block; }
-.rows .part-date { grid-column: 5 / span 6; grid-row: 1; }
+.rows :is(h2, h3) { grid-column: 1 / span 3; display: block; }
+.rows .part-date { grid-column: 4; grid-row: 1; }
+.rows .intro-line { grid-column: 5 / span 5; }
 
 /* Build parts */
 .parts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -295,6 +296,10 @@ main:not(:has(.hero)) { min-height: 70svh; }
 	.part-no { line-height: 1.35; }
 	:is(.jobs, .rows) :is(h2, h3) { display: block; grid-column: 1 / span 2; grid-row: 1; }
 	:is(.jobs, .rows) .part-date { grid-column: 1 / span 2; grid-row: 2; align-self: end; }
+	.rows a { grid-template-rows: auto auto 1fr !important; }
+	.rows .part-date { align-self: start; }
+	.rows .intro-line { grid-column: 1 / span 2; grid-row: 3; align-self: end; padding-right: .75rem; line-height: 1.35; text-wrap: pretty; }
+	.rows .part img { grid-row: 1 / span 3; }
 	.jobs .part img { grid-column: 3 / -1; aspect-ratio: 16 / 9; }
 	.parts-full .part a { padding-bottom: 3rem; row-gap: 1rem; grid-template-rows: none; }
 	.parts-full .part-no { grid-row: 1; grid-column: 1; }
